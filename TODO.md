@@ -6,6 +6,12 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- November 29 consolidated regression: a **fresh Unreal process** validated
+  21 imported mesh packages and all 53 Causeway placements, then the
+  relaunched editor passed **579 support / 1,104 clearance** and all existing
+  controls. **80 host tests** passed. Picker-only PIE stopped cleanly; maps,
+  sources and protected files are unchanged. See
+  `Docs/MARSHWARD_REGRESSION.md`; physical turn and camera checks remain open.
 - November 28 loop review: **nine settled views** cover arrival, crossing
   both ways, ruin reverse/east descent, eastern return both ways and the
   southern connector. No evidenced content retune; **53 placements unchanged**.

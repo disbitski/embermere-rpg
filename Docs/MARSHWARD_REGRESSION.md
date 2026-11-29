@@ -1,0 +1,73 @@
+# Marshward Causeway Consolidated Regression
+
+November 29, 2026. Revalidated the unchanged standalone Causeway in a
+fresh Unreal process, then checked support and clearance in the separately
+relaunched editor. The gates found no regression that warranted a content
+change. They do not establish physical traversal, finished travel or
+cross-level persistence.
+
+## Fresh Saved Packages
+
+The initialized editor had no dirty map or content packages and no PIE world.
+After quitting gracefully through Unreal's Python-mode Output Log, both the
+real editor's exit and the absence of a listener on MCP port 8123 were
+verified. From the project root, the fresh check used:
+
+```zsh
+DEVELOPER_DIR=/Applications/Xcode_26.1.1.app/Contents/Developer \
+  "/Users/Shared/Epic Games/UE_5.8/Engine/Binaries/Mac/UnrealEditor.app/Contents/MacOS/UnrealEditor" \
+  "$PWD/Embermere.uproject" -Unattended -NoSplash -NullRHI \
+  "-ExecutePythonScript=$PWD/Scripts/validate_marshward_greybox_unreal.py" \
+  -Abslog=/tmp/embermere-nov29-causeway-packages.log
+```
+
+The process exited zero without `LogPython: Error`. The four explicit
+success markers report:
+
+| Marker suffix | Verified contract |
+| --- | --- |
+| `PACKAGE_SUCCESS` | 21 imported mesh packages including the retained unplaced greybox marker; 20 installed imported types; 53 placements (22 original roles and 31 dressing); standalone map with no quest, service or save authority. |
+| `MARSH_PACKAGE_SUCCESS` | 17 dressing mesh types, full-width corridors plus 75 cm of clearance from visible dressing bounds, and the exact pool/shore exception. |
+| `WAYMARKER_PARITY_SUCCESS` | Carved marker bounds of 180 x 140 x 520 cm and original 120 x 100 x 440 cm collision box at Z=220, with baseline rotation. |
+| `WET_PEAT_SUCCESS` | Opaque ten-node material graph, one noise level, basin-only override and no displacement or physics authority. |
+
+The validator also rechecked the original layout and PlayerStart. This is
+fresh-process evidence, distinct from the initialized placement-validation
+run in the [November 28 loop review](MARSHWARD_LOOP_REVIEW.md).
+
+## Initialized World And Smoke
+
+The project launcher reopened Unreal with MCP on 8123. The saved Causeway
+map was loaded in its own Output Log submission; the live checks ran after
+an editor frame/tool boundary. The complete suite passed **579 support and
+1,104 clearance rays**, the positive marker control and every existing art
+and route control. These include the nine positive arrival landmark rays,
+15 platform and 10 basin supports and 24 sampled clearance rays on the
+eastern shoulders, plus five pool and twelve shore basin first hits.
+
+The budget audit matched 53 placements, 9,558 placed LOD0 triangles and
+91 render sections, with 37 BlockAll and 16 NoCollision actors and 20 box
+and 32 convex shapes on collision-enabled components. The lighting audit
+matched two lights, 13 effective materials and 91 owner slots, including
+exact basin/pool/shore ownership. Neither audit measures frame cost.
+
+Normal floating PIE reached the Human Warrior picker and stopped. Its
+640 x 394 preview did not yield a new character-confirmation, HUD, or
+player-camera check. Unreal returned to the correct Causeway map, All Saved
+and outside PIE, with empty dirty-package lists. The initialized check
+logged no Python errors; its snapshot is
+`/tmp/embermere-nov29-causeway-live-editor.log`.
+
+## Preservation And Remaining Checks
+
+All 80 focused host tests passed. The 76 tracked files in the three Causeway
+source folders matched the starting commit by SHA-256, and the 18 Blender
+source hashes also matched the [November 27 audit](MARSHWARD_ASSET_QUALITY.md).
+Both maps, the protected save and the keeper material matched their recorded
+hashes. No Blender source audit, FBX import, C++ build, native test suite or
+Fenwatch validation suite was rerun.
+
+The [loop review](MARSHWARD_LOOP_REVIEW.md) remains the static visual evidence.
+During a hands-on walk, check the southern turn without route coaching, both
+ramp joins and moving-camera room past the shoulder markers. Sampled rays
+do not certify those behaviors or the visual clearance of NoCollision art.

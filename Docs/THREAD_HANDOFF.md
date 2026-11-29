@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-11-28
+Last updated: 2026-11-29
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -42,6 +42,17 @@ this snapshot. A new task should read files in this order:
 19. `Docs/MARSH_PROWLER_ART_BRIEF.md` when creature work is active
 20. `Docs/GROUNDING_AND_TERRAIN_PASS.md` for environment contact/readability
 21. `JOURNEY.md` when historical detail is useful
+
+## Consolidated Causeway Regression
+
+The [November 29 regression](MARSHWARD_REGRESSION.md) refreshes the
+fresh-process saved-package proof for 21 imported meshes and 53
+placements. After relaunch, the initialized editor passed 579 support /
+1,104 clearance rays, all existing controls and the lighting and budget
+audits. All 80 focused host tests passed; picker-only PIE stopped cleanly.
+Both maps, sources and protected files are unchanged. This was Causeway
+only, with no new native or Fenwatch run. Hands-on wayfinding and moving
+camera checks remain open.
 
 ## Current Loop Review
 
