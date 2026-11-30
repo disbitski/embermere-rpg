@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-11-29
+Last updated: 2026-11-30
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -42,6 +42,16 @@ this snapshot. A new task should read files in this order:
 19. `Docs/MARSH_PROWLER_ART_BRIEF.md` when creature work is active
 20. `Docs/GROUNDING_AND_TERRAIN_PASS.md` for environment contact/readability
 21. `JOURNEY.md` when historical detail is useful
+
+## Causeway Traversal Candidate
+
+The [November 30 candidate handoff](MARSHWARD_TRAVERSAL_CANDIDATE.md) separates
+source/import, static view, fresh package and live route evidence, with an
+uncoached player prompt and an exact two-direction checklist. The unchanged
+53-placement map passed 80 host tests and 579 support / 1,104 clearance rays
+plus existing controls. Normal in-viewport PIE reached the Human Warrior
+HUD through Unreal Slate and stopped. The candidate is ready for hands-on
+review, not physically accepted or connected to Fenwatch.
 
 ## Consolidated Causeway Regression
 

@@ -1,0 +1,53 @@
+# Marshward Causeway Traversal Candidate
+
+**Status (November 30, 2026): ready for hands-on traversal review, not
+player-accepted.** Open `/Game/Maps/L_MarshwardCauseway_Greybox` explicitly.
+Fenwatch remains the startup map. Causeway has no connected travel, encounter
+or progression loop, swimming, or cross-level save behavior.
+
+The candidate keeps the arrival island, raised crossing, broken ruin gateway,
+eastern descent and southern connector. Its 53 static placements comprise
+22 original roles and 31 dressing actors. There are 20 installed imported
+mesh types, plus the Engine Cube; the 21 validated import packages include
+the retained, unplaced original marker. The west basin pool and mud shore
+are visual only; the original dry catch at Z=-120 remains solid.
+
+## What Is Verified
+
+| Evidence | Result | Limit |
+| --- | --- | --- |
+| [November 27 source/import audit](MARSHWARD_ASSET_QUALITY.md) | 18 retained Blender files and 21 declared exports matched the imported UV counts, pivot bounds, material slots, triangles and simple-shape counts. | Not UV packing, cooked collider parity or frame cost. |
+| [November 28 static loop review](MARSHWARD_LOOP_REVIEW.md#integrated-review-2026-11-28) | Nine settled views covered arrival, crossing and return in both directions, ruin descent and the southern connector. No concrete visual blocker warranted a retune. | Not live camera motion or first-visit navigation. |
+| [November 29 fresh package regression](MARSHWARD_REGRESSION.md) | Fresh Unreal process exited zero with the 21-package, 53-placement, full-width plus 75 cm buffer, marker parity and wet-peat checks. | Saved layout and collision ownership, not input or player feel. |
+| November 30 live refresh | All 80 focused host tests passed. The settled map passed 579 support and 1,104 clearance rays, the positive marker control, all earlier art and route probes, plus lighting and budget audits. | Sampled geometry does not certify player-volume clearance, painted contrast or dynamic occlusion. |
+| November 30 PIE smoke | Normal in-viewport PIE reached the Human Warrior HUD through Unreal Slate: level 1, 100/100 HP, 50/50 mana. PIE stopped cleanly. | Startup through the HUD only. No movement, physical input or player-camera acceptance was claimed. |
+
+The current inventory is unchanged: 9,558 placed LOD0 triangles, 91 sections,
+13 effective materials, 37 BlockAll and 16 NoCollision actors. The live log
+at `/tmp/embermere-nov30-candidate-live-editor.log` contains the exact route
+marker and `NOV30_CANDIDATE_FINAL_CLEAN`, with no November 30 Python errors.
+Causeway was left All Saved outside PIE. Both maps, all 76 tracked Causeway
+source files and the protected save/keeper files are unchanged. No new import,
+fresh package process, native run or Fenwatch suite was needed for this review.
+
+## Hands-On Acceptance
+
+Start normal PIE from PlayerStart and confirm a fresh character in the
+picker. Use normal movement and camera controls. Do not load or save
+Chronicle, use a spawn override, or change map settings. Give a first-time
+tester only the prompt: **"Explore the ruin, then find your way back to
+where you started."** Do not show them the route below until after they
+describe where they expected to go.
+
+| Check | What to record |
+| --- | --- |
+| Uncoached first lap | At the ruin, which continuation looked intended: east descent, back across the bridge, the north gateway, or something else? At the southern junction, where did the path appear to go before turning the camera? Note hesitation and backtracking, not just whether the tester eventually returned. |
+| Guided laps, both directions | Follow arrival ramp -> crossing -> ruin island -> east ramp -> lower eastern platform -> south connector -> arrival; reverse the complete loop. At both ends of each ramp, report any snag, unintended drop, jump needed or abrupt camera shift. |
+| Markers and approach | Pass the shoulder markers in both directions while turning the camera naturally. Note any camera compression, clipping, or momentary loss of the ramp or the next landmark. The marker can be prominent without obscuring where to go. |
+| Off-route cues | From the walking lane, check that reeds, scrub, the pool and the mud shore do not hide the route edge or look like a shortcut. Report any place where shadow or similar-colored platforms make the next step unclear. |
+
+For each check record **pass / issue / not tested**, the first location
+(named segment and direction), the input or camera move, and what happened
+versus what you expected. Stop PIE after the walk without saving. Reproduce
+any issue in the same direction before proposing a narrow change; leave
+unobserved checks open rather than treating a clean smoke test as acceptance.

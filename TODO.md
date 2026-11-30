@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- November 30 traversal candidate: the unchanged **53-placement Causeway**
+  has a [player checklist](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md) for an
+  uncoached first lap, both ramp joins and moving-camera room. **80 host
+  checks**, the full live **579/1,104** suite and normal Human Warrior HUD
+  startup passed. Physical traversal and connected travel are not accepted.
 - November 29 consolidated regression: a **fresh Unreal process** validated
   21 imported mesh packages and all 53 Causeway placements, then the
   relaunched editor passed **579 support / 1,104 clearance** and all existing
