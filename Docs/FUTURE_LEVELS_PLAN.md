@@ -68,3 +68,32 @@ render alone does not authorize placement or gameplay authority.
 The first two gates have a bounded greybox implementation. See
 `Docs/MARSHWARD_CAUSEWAY_GREYBOX.md` for the exact layout, ownership,
 verification, and remaining player checks. Connected travel remains future work.
+
+### Fenwatch North-Road Shrine Review
+
+Three settled editor viewport stills were reviewed on the saved Fenwatch map
+on December 1. Each uses Z=180 cm, pitch -5, roll 0 and FOV 90. The
+camera was set and read back before capture; these are not moving player views.
+
+| View | X, Y (cm) | Yaw | Observation |
+| --- | --- | --- | --- |
+| Centerline approach | 1100, 1100 | 125 | The shrine and nearby reeds frame open ground without reading as a gateway. The pale plinth and roof silhouette are distinct; the ward is darker under the eave. |
+| West-shoulder approach | 650, 1100 | 112 | The twin posts, hanging pieces, and bowl read together off to the side; the open side of the frame remains clear. |
+| West-shoulder return | 650, 1900 | -108 | The shrine stays to the left as the Fenwatch buildings and gate-side posts come back into view. It does not fill the return sightline. |
+
+The initialized shrine trace contract passed four exact shrine hits (plinth,
+backstone and two posts), three local clear probes (ward, bowl and open
+front), and three clear route segments (north-road centerline and west
+shoulder, and north-commons south lane). The run emitted
+`EMBERMERE_FENWATCH_MARSHWARD_SHRINE_TRACES_SUCCESS` with no Python errors.
+The segments start beyond the existing gate fence and do not establish
+clearance through it or simulate a moving capsule or spring-arm camera.
+
+No relocation, relighting, or new cue was warranted by these checks. The
+shrine is dressing, not an interactable or a transition to the separate
+Causeway map. On a first hands-on approach from the gate and on the return,
+check whether it reads as a roadside landmark without inviting an interaction
+or a turn into the unfinished north horizon. Note any camera obstruction or
+loss of the village reference. These checks remain open. Neither map, any
+asset, nor the save changed; this review did not require PIE, a rebuild, or
+fresh package/native automation runs.

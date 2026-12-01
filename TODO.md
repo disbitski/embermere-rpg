@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch north-road shrine: [three settled approach/return views and the
+  existing ten-probe collision contract](Docs/FUTURE_LEVELS_PLAN.md#fenwatch-north-road-shrine-review)
+  showed no reason to move the off-road landmark. The first-visit reading
+  and moving-camera check stay open; the shrine does not link to Causeway.
+  Both maps are unchanged and the editor is back on clean Causeway outside PIE.
 - November 30 traversal candidate: the unchanged **53-placement Causeway**
   has a [player checklist](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md) for an
   uncoached first lap, both ramp joins and moving-camera room. **80 host

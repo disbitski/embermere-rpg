@@ -359,6 +359,11 @@ not a gate or an invitation to leave the loop. See
     The north-road centerline, west shoulder, and north-commons routes should
     remain open. The shrine is presentation-only and owns no interaction,
     quest, service, reward, vendor, trainer, or persistence behavior.
+    On the first approach and return, note whether it reads as a roadside
+    landmark without suggesting a use prompt or a route to another map. Call
+    out camera obstruction or loss of the village reference. The
+    [editor review](FUTURE_LEVELS_PLAN.md#fenwatch-north-road-shrine-review)
+    checks still views and collision probes, not first-visit player movement.
     At the eastern ruin, also inspect
     `Embermere_AncientRuinRelief_WallA_01` behind the first Marsh Prowler.
     Its carved stone/moss seal must read from the road without hiding the

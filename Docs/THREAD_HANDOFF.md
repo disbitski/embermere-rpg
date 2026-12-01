@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,10 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [north-road shrine review](FUTURE_LEVELS_PLAN.md#fenwatch-north-road-shrine-review)
+records three eye-height editor stills and ten passing initialized collision
+probes. No map or art changed. The shrine remains a roadside visual reference,
+not a travel or interaction point; a first-visit player walk is still needed.
 
 For day-to-day priorities, `TODO.md` remains authoritative and more current than
 this snapshot. A new task should read files in this order:
