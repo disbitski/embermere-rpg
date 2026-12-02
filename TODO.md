@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch eastern ruin: [four approach stills and focused live checks](Docs/RUIN_RELIEF_CONTRACT.md#eastern-approach-review)
+  distinguish partial foreground occlusion from clear sampled pull lanes.
+  The first Prowler reads separately from the relief at the first solo-pull
+  stance. No map or art changed; the first player-camera reveal, nameplate
+  and target circle still need a hands-on check.
 - Fenwatch north-road shrine: [three settled approach/return views and the
   existing ten-probe collision contract](Docs/FUTURE_LEVELS_PLAN.md#fenwatch-north-road-shrine-review)
   showed no reason to move the off-road landmark. The first-visit reading

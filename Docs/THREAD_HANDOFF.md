@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -21,6 +21,11 @@ The [north-road shrine review](FUTURE_LEVELS_PLAN.md#fenwatch-north-road-shrine-
 records three eye-height editor stills and ten passing initialized collision
 probes. No map or art changed. The shrine remains a roadside visual reference,
 not a travel or interaction point; a first-visit player walk is still needed.
+The [eastern ruin approach review](RUIN_RELIEF_CONTRACT.md#eastern-approach-review)
+distinguishes gate-side and foreground-rock occlusion from the clear sampled
+pull lanes and the readable first solo-pull still. The relief and route are
+unchanged; the moving-camera reveal and selected-target presentation remain
+hands-on checks.
 
 For day-to-day priorities, `TODO.md` remains authoritative and more current than
 this snapshot. A new task should read files in this order:

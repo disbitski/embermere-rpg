@@ -370,6 +370,11 @@ not a gate or an invitation to leave the loop. See
     creature, nameplate, cyan target circle, or ruin silhouette. The relief
     remains `NoCollision`, while the original wall stays solid and all three
     solo-pull lanes remain clear.
+    On an uncoached walk through the gate, note where the first Prowler
+    becomes identifiable and whether the rock or bright seal competes with
+    the nameplate and target circle. The [editor approach review](RUIN_RELIEF_CONTRACT.md#eastern-approach-review)
+    saw partial foreground occlusion before the first solo-pull stance;
+    passing line traces did not certify the painted silhouette.
 24. Inspect `Embermere_FenwatchNoticeBoard_Road_01` at
     `(-1560, -260, 0)`, yaw `-35`. Its grounded stone-footed timber frame,
     moss roof, iron trim, pinned notices, and ember crest should read from the
