@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch east gate: [three wilderness-side stills](Docs/FENWATCH_EAST_GATE_RETURN.md)
+  show the road and span distinguishing the opening from the low fences;
+  the south shoulder is partly screened. Live boundary, gatewatch and
+  reverse threshold checks passed. No content changed; an uncoached return
+  and moving-camera check remain open.
 - Fenwatch eastern ruin: [four approach stills and focused live checks](Docs/RUIN_RELIEF_CONTRACT.md#eastern-approach-review)
   distinguish partial foreground occlusion from clear sampled pull lanes.
   The first Prowler reads separately from the relief at the first solo-pull

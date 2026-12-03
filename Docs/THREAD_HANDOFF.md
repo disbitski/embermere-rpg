@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -26,6 +26,10 @@ distinguishes gate-side and foreground-rock occlusion from the clear sampled
 pull lanes and the readable first solo-pull still. The relief and route are
 unchanged; the moving-camera reveal and selected-target presentation remain
 hands-on checks.
+The [east gate return review](FENWATCH_EAST_GATE_RETURN.md) records three
+wilderness-side views and clear forward/reverse threshold samples. Rock and
+foliage partly screen the south-shoulder view; player wayfinding and camera
+clearance remain open. No content changed.
 
 For day-to-day priorities, `TODO.md` remains authoritative and more current than
 this snapshot. A new task should read files in this order:

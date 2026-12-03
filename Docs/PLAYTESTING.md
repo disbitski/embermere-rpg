@@ -210,6 +210,10 @@ not a gate or an invitation to leave the loop. See
    the opening. `FabPass_Road_Flowers_02` belongs on the south shoulder at
    `(500,0,0)`, yaw `-20`, scale `1.2`, with placed-component `NoCollision`,
    not in the gate lane or over the raw vendor asset's collision defaults.
+   On an uncoached return from the wilderness, notice whether the tall span
+   and road distinguish the opening from the low fences, especially from
+   the partly screened south shoulder. The [east gate return review](FENWATCH_EAST_GATE_RETURN.md)
+   covers static views and threshold rays, not moving-camera clearance.
 7. Inspect `Embermere_BoundaryFence_GateSouth_01` and
    `Embermere_BoundaryFence_GateNorth_01`: low stone/moss supports, crossed
    timber rails, iron bands, ember diamonds, terrain contact, solid boundary
