@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Oldstone Hollow: [paper-only entry/court/overlook study](Docs/OLDSTONE_HOLLOW_LAYOUT_STUDY.md)
+  proposes two reversible grades and a flat return from a closed threshold.
+  Nothing was built or linked. Keep both maps unchanged; hands-on Causeway
+  feedback and separate approval precede any standalone prototype.
 - Fenwatch east gate: [three wilderness-side stills](Docs/FENWATCH_EAST_GATE_RETURN.md)
   show the road and span distinguishing the opening from the low fences;
   the south shoulder is partly screened. Live boundary, gatewatch and

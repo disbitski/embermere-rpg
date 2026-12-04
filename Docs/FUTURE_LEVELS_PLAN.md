@@ -12,7 +12,7 @@ or save behavior is implied by this document.
 | --- | --- | --- | --- |
 | 1 | Fenwatch (existing) | Warm hub, service loop, first Marsh Prowlers, ancient ruins | Preserve the accepted map and routes. |
 | 2 | Marshward Causeway | Leave the safe road for a readable marsh crossing; choose when to take cover or retreat | Standalone loop, Blender kit, peat banks, reeds and rock clusters built; physical walk/camera review next. |
-| 3 | Oldstone Hollow | Follow the ruin language into a compact, more vertical ancient site | Separate greybox map with two elevation changes and a visible exit. |
+| 3 | Oldstone Hollow | Follow the ruin language into a compact, more vertical ancient site | Paper-only entry, court, and overlook study; separate greybox only after approval. |
 
 The names are working titles. Marshward Causeway should grow naturally from
 Fenwatch's north-road shrine and existing marsh/ruin silhouettes, but its map
@@ -40,6 +40,9 @@ Start with an exterior ruin approach, a small central court, and one upper
 overlook. The overlook should reveal the exit and the next mystery without
 requiring a large dungeon or new traversal system. This remains a layout
 study until the Causeway's route, camera, and return flow are playtested.
+The [paper layout](OLDSTONE_HOLLOW_LAYOUT_STUDY.md) defines a reversible
+path with two grades, flat turns, and distinct entry and closed-threshold
+cues. It authorizes neither an Unreal package nor connected travel.
 
 The [Causeway distant-vista study](MARSHWARD_DISTANT_VISTA.md) retains
 the existing gateway and separate northeast fragment. It records the

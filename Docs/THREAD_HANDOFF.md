@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,10 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [Oldstone Hollow paper layout](OLDSTONE_HOLLOW_LAYOUT_STUDY.md) proposes
+a low court and an upper overlook with a reversible two-ramp approach.
+The route and grade arithmetic are reviewed on paper; no map, travel path,
+or playable third zone exists. Causeway's hands-on traversal remains open.
 The [north-road shrine review](FUTURE_LEVELS_PLAN.md#fenwatch-north-road-shrine-review)
 records three eye-height editor stills and ten passing initialized collision
 probes. No map or art changed. The shrine remains a roadside visual reference,
