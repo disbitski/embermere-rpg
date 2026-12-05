@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,10 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [Causeway southern-turn diagnostic](MARSHWARD_TRAVERSAL_CANDIDATE.md#southern-turn-camera-samples)
+found 20 clear fixed Camera-channel sweeps and hit the arrival marker as a
+positive control. Camera motion, route recognition, and hands-on traversal
+remain open; neither the map nor the camera settings changed.
 The [Oldstone Hollow paper layout](OLDSTONE_HOLLOW_LAYOUT_STUDY.md) proposes
 a low court and an upper overlook with a reversible two-ramp approach.
 The route and grade arithmetic are reviewed on paper; no map, travel path,

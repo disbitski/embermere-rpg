@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway southern turn: [20 fixed camera sweeps](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md#southern-turn-camera-samples)
+  cleared at the three sampled stations and the arrival marker blocked the
+  positive control. All 25 focused host checks passed. No content changed;
+  camera motion and turn recognition still need a hands-on walk.
 - Oldstone Hollow: [paper-only entry/court/overlook study](Docs/OLDSTONE_HOLLOW_LAYOUT_STUDY.md)
   proposes two reversible grades and a flat return from a closed threshold.
   Nothing was built or linked. Keep both maps unchanged; hands-on Causeway

@@ -30,6 +30,34 @@ Causeway was left All Saved outside PIE. Both maps, all 76 tracked Causeway
 source files and the protected save/keeper files are unchanged. No new import,
 fresh package process, native run or Fenwatch suite was needed for this review.
 
+## Southern Turn Camera Samples
+
+The separate [camera diagnostic](../Scripts/validate_marshward_south_camera_unreal.py)
+reads the saved Causeway in the settled editor, outside PIE. It uses the
+configured pawn's 450 cm nominal spring arm, 12 cm sphere and Camera channel.
+Three visibility probes first verify the expected Z=0 floor owners. Each
+camera sweep starts 88 cm above that floor (the default capsule half-height)
+and extends backward from the supplied view direction. No actors are ignored.
+
+| Position (cm) | Sampled view yaw |
+| --- | --- |
+| East return (2700, 700) | -90, 90 |
+| Corner (2700, 0) | -90, -135, 180 and 0, 45, 90 |
+| South connector (2200, 0) | 180, 0 |
+
+At pitches -10 and -25, all **20 sweeps** were clear on December 5. A
+separate horizontal sweep from `(-450, 650, 88)` hit `Marshward_ArrivalMarker`,
+proving the Camera-channel path detected the known blocker. All 25 focused
+host tests passed, including five for sample geometry. The diagnostic emits
+`EMBERMERE_MARSHWARD_SOUTH_CAMERA_DIAGNOSTIC_COMPLETE` and reports the actor
+for each blocked sample, should a later scene produce one.
+
+Run the script through the editor's Python Output Log after Causeway is
+fully loaded. This is a set of fixed sweeps, not an active spring arm, a
+continuous orbit, or proof of how the turn reads. The separate existing
+route suite passed 579 support rays, 1,104 clearance rays and its controls.
+The map, gameplay camera, and route guards are unchanged.
+
 ## Hands-On Acceptance
 
 Start normal PIE from PlayerStart and confirm a fresh character in the
@@ -43,6 +71,7 @@ describe where they expected to go.
 | --- | --- |
 | Uncoached first lap | At the ruin, which continuation looked intended: east descent, back across the bridge, the north gateway, or something else? At the southern junction, where did the path appear to go before turning the camera? Note hesitation and backtracking, not just whether the tester eventually returned. |
 | Guided laps, both directions | Follow arrival ramp -> crossing -> ruin island -> east ramp -> lower eastern platform -> south connector -> arrival; reverse the complete loop. At both ends of each ramp, report any snag, unintended drop, jump needed or abrupt camera shift. |
+| Southern turn camera | Walk the corner both ways while panning from the incoming leg toward the next leg. Report the direction and first spot of any camera pull-in, loss of the onward floor, or hesitation, even if you can keep walking. |
 | Markers and approach | Pass the shoulder markers in both directions while turning the camera naturally. Note any camera compression, clipping, or momentary loss of the ramp or the next landmark. The marker can be prominent without obscuring where to go. |
 | Off-route cues | From the walking lane, check that reeds, scrub, the pool and the mud shore do not hide the route edge or look like a shortcut. Report any place where shadow or similar-colored platforms make the next step unclear. |
 
