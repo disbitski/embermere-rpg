@@ -11,6 +11,9 @@ DEST = '/Game/Art/Embermere/Environment/MarshwardMarsh'
 
 
 def validate_dressing(actors):
+    route_checks = runpy.run_path(str(ROOT/'Scripts/marshward_route_clearance.py'))
+    layout = json.loads((ROOT/'ArtSource/Blender/Environment/MarshwardGreybox/layout.json').read_text())
+    route = route_checks['require_ordered_route'](layout)
     metrics = json.loads((SOURCE/'mesh_metrics.json').read_text())
     metrics.update(json.loads((SOURCE/'shelf_metrics.json').read_text()))
     metrics.update(json.loads((SOURCE/'rock_metrics.json').read_text()))
@@ -74,11 +77,10 @@ def validate_dressing(actors):
             body = mesh.get_editor_property('body_setup')
             assert body.get_editor_property('collision_trace_flag')!=unreal.CollisionTraceFlag.CTF_USE_COMPLEX_AS_SIMPLE
     data = json.loads((SOURCE/'placements.json').read_text())
-    route = json.loads((ROOT/'ArtSource/Blender/Environment/MarshwardGreybox/layout.json').read_text())['route']
     assert len(data['corridor_half_widths_cm'])==len(route)-1
     assert data['corridor_half_widths_cm']==[600,250,250,400,400,250,300,600,600]
     assert data['buffer_cm']==75
-    overlaps = runpy.run_path(str(ROOT/'Scripts/marshward_route_clearance.py'))['overlaps_corridor']
+    overlaps = route_checks['overlaps_corridor']
     owned = {a.get_actor_label():a for a in actors if 'EmbermereMarshwardMarsh' in [str(t) for t in a.tags]}
     assert len(owned)==len(data['placements'])==31
     for label,kind,pos,yaw,scale in data['placements']:

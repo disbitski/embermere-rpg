@@ -11,13 +11,15 @@ def main():
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     assert world.get_path_name().startswith('/Game/Maps/L_MarshwardCauseway_Greybox.')
     layout = json.loads(Path('/Users/wizard/Documents/Unreal Game/ArtSource/Blender/Environment/MarshwardGreybox/layout.json').read_text())
+    require_route = runpy.run_path(str(Path(__file__).with_name('marshward_route_clearance.py')))['require_ordered_route']
+    route = require_route(layout)
 
     def trace(a,b,ignore=()):
         return unreal.SystemLibrary.line_trace_single(world, unreal.Vector(*a), unreal.Vector(*b),
             unreal.TraceTypeQuery.ECC_VISIBILITY, False, list(ignore), unreal.DrawDebugTrace.NONE, True)
 
     supports = clearance = 0
-    for start,end in zip(layout['route'],layout['route'][1:]):
+    for start,end in zip(route,route[1:]):
         length = math.dist(start,end)
         count = math.ceil(length/100)
         dx,dy = end[0]-start[0], end[1]-start[1]

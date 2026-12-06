@@ -71,3 +71,19 @@ The [loop review](MARSHWARD_LOOP_REVIEW.md) remains the static visual evidence.
 During a hands-on walk, check the southern turn without route coaching, both
 ramp joins and moving-camera room past the shoulder markers. Sampled rays
 do not certify those behaviors or the visual clearance of NoCollision art.
+
+## Ordered Route Preflight
+
+The route and dressing validators now check the ten ordered waypoints
+against the authored platform tops, span, and the low and high endpoints of
+both ramps before testing the route. This keeps each fixed corridor width
+attached to the intended leg. The existing sampling, widths, and 75 cm
+dressing buffer are unchanged.
+
+An in-memory fixture that shortened the final leg by 10 cm reached the
+first support trace before the fix, despite no longer closing at arrival.
+The same fixture is now rejected before tracing or checking dressing assets.
+Host tests also reject a reversed loop, a shifted ramp endpoint, and a stale
+waypoint after a ramp move. All 91 selected host tests passed. No map or art
+changed. A live rerun with this preflight is pending; earlier Unreal results
+do not verify the new code in the editor.
