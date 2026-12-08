@@ -85,5 +85,15 @@ first support trace before the fix, despite no longer closing at arrival.
 The same fixture is now rejected before tracing or checking dressing assets.
 Host tests also reject a reversed loop, a shifted ramp endpoint, and a stale
 waypoint after a ramp move. All 91 selected host tests passed. No map or art
-changed. A live rerun with this preflight is pending; earlier Unreal results
-do not verify the new code in the editor.
+changed.
+
+On December 8 the updated validators ran in the initialized Causeway editor
+outside PIE. `EMBERMERE_MARSHWARD_TRACES_SUCCESS` reported 579 support rays,
+1,104 clearance rays, and the positive marker control; the existing arrival,
+shoulder, and dressing controls also passed. The initialized dressing check
+reported `EMBERMERE_MARSHWARD_MARSH_PACKAGE_SUCCESS`: 17 meshes, 31 placements
+including the pool shore, and full-width corridors plus the 75 cm buffer.
+No Python errors were logged for the run. `DEC08_CAUSEWAY_RESUME_CLEAN`
+confirmed no dirty map or content packages, and both map and protected file
+hashes matched. This was a live editor check, not a fresh-process package
+run or a physical traversal test.

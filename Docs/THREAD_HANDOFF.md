@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-06
+Last updated: 2026-12-08
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -19,8 +19,10 @@ For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
 The [ordered Causeway route preflight](MARSHWARD_REGRESSION.md#ordered-route-preflight)
 rejects a loop that no longer closes or whose waypoints disagree with the
-authored ramps and platforms. All 91 selected host tests passed. The new
-guard still needs a live rerun; the previous trace results are unchanged.
+authored ramps and platforms. All 91 selected host tests passed. The updated
+live route and dressing checks passed on December 8 (579 support rays,
+1,104 clearance rays, 17 meshes, 31 dressing placements). No packages were
+dirty or saved; physical traversal remains unverified.
 The [Causeway southern-turn diagnostic](MARSHWARD_TRAVERSAL_CANDIDATE.md#southern-turn-camera-samples)
 found 20 clear fixed Camera-channel sweeps and hit the arrival marker as a
 positive control. Camera motion, route recognition, and hands-on traversal

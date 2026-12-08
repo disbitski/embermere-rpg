@@ -8,8 +8,9 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 - Causeway [ordered route preflight](Docs/MARSHWARD_REGRESSION.md#ordered-route-preflight)
   rejects open loops, reversed waypoint order, and ramp endpoint drift.
-  All 91 selected host tests passed. Run the new guard with the existing
-  route and dressing checks once Unreal is reachable; no map changed.
+  All 91 selected host tests passed. The updated live route and dressing
+  checks passed on December 8 with no map changes. Hands-on traversal and
+  moving-camera checks are still open.
 - Causeway southern turn: [20 fixed camera sweeps](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md#southern-turn-camera-samples)
   cleared at the three sampled stations and the arrival marker blocked the
   positive control. All 25 focused host checks passed. No content changed;
