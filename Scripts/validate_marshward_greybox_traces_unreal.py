@@ -13,13 +13,20 @@ def main():
     layout = json.loads(Path('/Users/wizard/Documents/Unreal Game/ArtSource/Blender/Environment/MarshwardGreybox/layout.json').read_text())
     require_route = runpy.run_path(str(Path(__file__).with_name('marshward_route_clearance.py')))['require_ordered_route']
     route = require_route(layout)
+    level_actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+    labels = [actor.get_actor_label() for actor in level_actors]
+    actors = dict(zip(labels, level_actors))
+    ramp_labels = {1: 'Marshward_ArrivalRamp', 5: 'Marshward_ReturnRamp'}
+    for label in ramp_labels.values():
+        assert labels.count(label) == 1, 'Expected one ramp actor: ' + label
 
     def trace(a,b,ignore=()):
         return unreal.SystemLibrary.line_trace_single(world, unreal.Vector(*a), unreal.Vector(*b),
             unreal.TraceTypeQuery.ECC_VISIBILITY, False, list(ignore), unreal.DrawDebugTrace.NONE, True)
 
-    supports = clearance = 0
-    for start,end in zip(route,route[1:]):
+    supports = clearance = ramp_supports = 0
+    for leg, (start,end) in enumerate(zip(route,route[1:])):
+        ramp_label = ramp_labels.get(leg)
         length = math.dist(start,end)
         count = math.ceil(length/100)
         dx,dy = end[0]-start[0], end[1]-start[1]
@@ -34,14 +41,24 @@ def main():
                 z = start[2] + (end[2]-start[2])*t
                 hit = trace((x,y,z+300),(x,y,z-20))
                 assert hit, 'Missing route support: ' + str((x,y,z))
-                actual = hit.to_dict()['impact_point']
+                hit_data = hit.to_dict()
+                actual = hit_data['impact_point']
                 assert abs(actual.z-z)<2, 'Unexpected support: ' + str(actual)
+                # The endpoints may be coplanar with their adjoining platforms.
+                if ramp_label and 0 < index < count:
+                    owner = hit_data['hit_actor']
+                    actual_label = owner.get_actor_label() if owner else None
+                    assert owner == actors[ramp_label], (
+                        f'Ramp support owner at {(x, y, z)}: expected {ramp_label}, got {actual_label}'
+                    )
+                    ramp_supports += 1
                 supports += 1
                 if previous:
                     for height in [95,155]:
                         assert not trace((previous[0],previous[1],previous[2]+height),(x,y,z+height)), 'Route blocked: ' + str((x,y,z))
                         clearance += 1
                 previous = (x,y,z)
+    assert ramp_supports == 36, f'Expected 36 ramp interior supports, got {ramp_supports}'
     control = trace((-1000,650,200),(-500,650,200))
     assert control and control.to_dict()['hit_actor'].get_actor_label() == 'Marshward_ArrivalMarker'
     dressing = json.loads(Path('/Users/wizard/Documents/Unreal Game/ArtSource/Blender/Environment/MarshwardMarsh/placements.json').read_text())
@@ -55,7 +72,6 @@ def main():
     assert berm_hits==6
     metrics = json.loads(Path('/Users/wizard/Documents/Unreal Game/ArtSource/Blender/Environment/MarshwardMarsh/rock_metrics.json').read_text())['SM_MarshwardRockCluster_01']
     rock_hits = ground_hits = 0
-    actors = {a.get_actor_label():a for a in unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()}
     for label,kind,pos,yaw,scale in dressing['placements']:
         if kind != 'RockCluster':
             continue
@@ -180,6 +196,7 @@ def main():
     unreal.log('EMBERMERE_MARSHWARD_BANK_EDGE_TRACES_SUCCESS: 9 unfiltered basin supports, 2 existing-shelf join controls, decorative apron has no collision')
     unreal.log('EMBERMERE_MARSHWARD_ROCK_TRACES_SUCCESS: 12 stone controls, 12 underlying basin supports; only support diagnostics ignore own cluster')
     unreal.log('EMBERMERE_MARSHWARD_TERRAIN_TRACES_SUCCESS: 6 solid terrain support controls including 2 shelves')
+    unreal.log('EMBERMERE_MARSHWARD_RAMP_SUPPORT_OWNERS_SUCCESS: 36 interior first hits on the two saved ramps')
     unreal.log('EMBERMERE_MARSHWARD_TRACES_SUCCESS: {} support rays, {} clearance rays, positive marker control'.format(supports,clearance))
 
 

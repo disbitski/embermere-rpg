@@ -97,3 +97,22 @@ No Python errors were logged for the run. `DEC08_CAUSEWAY_RESUME_CLEAN`
 confirmed no dirty map or content packages, and both map and protected file
 hashes matched. This was a live editor check, not a fresh-process package
 run or a physical traversal test.
+
+## Ramp Support Ownership
+
+The route validator previously accepted an interior hit at the expected
+height even when the hit came from a different actor. In an isolated host
+fixture, substituting platform hits at the correct height on either ramp
+let the route loop finish. The validator now requires the exact saved
+arrival or return ramp actor to be the first hit at all 36 existing ramp
+interior samples (six stations across three lanes per ramp). The 2 cm
+height check remains in force. Shared endpoints retain height-only checks
+because an adjoining surface can be coplanar there.
+
+On December 9 all 94 selected host tests passed. In the initialized editor,
+`EMBERMERE_MARSHWARD_RAMP_SUPPORT_OWNERS_SUCCESS` confirmed the 36 exact
+owners, and the existing route suite again passed 579 support rays,
+1,104 clearance rays, and all controls with no Python errors. No sample
+positions, tolerances, content, or save files changed. This is first-hit
+evidence at sampled points, not a continuous walk or capsule sweep across
+either ramp join.
