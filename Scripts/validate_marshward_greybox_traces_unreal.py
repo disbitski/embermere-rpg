@@ -17,14 +17,21 @@ def main():
     labels = [actor.get_actor_label() for actor in level_actors]
     actors = dict(zip(labels, level_actors))
     ramp_labels = {1: 'Marshward_ArrivalRamp', 5: 'Marshward_ReturnRamp'}
-    for label in ramp_labels.values():
-        assert labels.count(label) == 1, 'Expected one ramp actor: ' + label
+    # Waypoint indices are fixed by the ordered route preflight.
+    join_labels = {
+        1: (ramp_labels[1], 'Marshward_ArrivalIsland'),
+        2: (ramp_labels[1], 'Marshward_Span01'),
+        5: (ramp_labels[5], 'Marshward_RuinIsland'),
+        6: (ramp_labels[5], 'Marshward_EastReturn'),
+    }
+    for label in sorted({label for pair in join_labels.values() for label in pair}):
+        assert labels.count(label) == 1, 'Expected one ramp or adjoining actor: ' + label
 
     def trace(a,b,ignore=()):
         return unreal.SystemLibrary.line_trace_single(world, unreal.Vector(*a), unreal.Vector(*b),
             unreal.TraceTypeQuery.ECC_VISIBILITY, False, list(ignore), unreal.DrawDebugTrace.NONE, True)
 
-    supports = clearance = ramp_supports = 0
+    supports = clearance = ramp_supports = join_supports = 0
     for leg, (start,end) in enumerate(zip(route,route[1:])):
         ramp_label = ramp_labels.get(leg)
         length = math.dist(start,end)
@@ -44,14 +51,22 @@ def main():
                 hit_data = hit.to_dict()
                 actual = hit_data['impact_point']
                 assert abs(actual.z-z)<2, 'Unexpected support: ' + str(actual)
-                # The endpoints may be coplanar with their adjoining platforms.
-                if ramp_label and 0 < index < count:
+                owners = ()
+                if index == 0 or index == count:
+                    owners = join_labels.get(leg + (index == count), ())
+                    if owners:
+                        check = 'Ramp join owner'
+                        join_supports += 1
+                elif ramp_label:
+                    owners = (ramp_label,)
+                    check = 'Ramp support owner'
+                    ramp_supports += 1
+                if owners:
                     owner = hit_data['hit_actor']
                     actual_label = owner.get_actor_label() if owner else None
-                    assert owner == actors[ramp_label], (
-                        f'Ramp support owner at {(x, y, z)}: expected {ramp_label}, got {actual_label}'
+                    assert any(owner == actors[label] for label in owners), (
+                        f'{check} at {(x, y, z)}: expected {" or ".join(owners)}, got {actual_label}'
                     )
-                    ramp_supports += 1
                 supports += 1
                 if previous:
                     for height in [95,155]:
@@ -59,6 +74,7 @@ def main():
                         clearance += 1
                 previous = (x,y,z)
     assert ramp_supports == 36, f'Expected 36 ramp interior supports, got {ramp_supports}'
+    assert join_supports == 24, f'Expected 24 ramp join supports, got {join_supports}'
     control = trace((-1000,650,200),(-500,650,200))
     assert control and control.to_dict()['hit_actor'].get_actor_label() == 'Marshward_ArrivalMarker'
     dressing = json.loads(Path('/Users/wizard/Documents/Unreal Game/ArtSource/Blender/Environment/MarshwardMarsh/placements.json').read_text())
@@ -197,6 +213,7 @@ def main():
     unreal.log('EMBERMERE_MARSHWARD_ROCK_TRACES_SUCCESS: 12 stone controls, 12 underlying basin supports; only support diagnostics ignore own cluster')
     unreal.log('EMBERMERE_MARSHWARD_TERRAIN_TRACES_SUCCESS: 6 solid terrain support controls including 2 shelves')
     unreal.log('EMBERMERE_MARSHWARD_RAMP_SUPPORT_OWNERS_SUCCESS: 36 interior first hits on the two saved ramps')
+    unreal.log('EMBERMERE_MARSHWARD_RAMP_JOIN_OWNERS_SUCCESS: 24 endpoint first hits at 12 positions on their ramp or adjoining surface')
     unreal.log('EMBERMERE_MARSHWARD_TRACES_SUCCESS: {} support rays, {} clearance rays, positive marker control'.format(supports,clearance))
 
 

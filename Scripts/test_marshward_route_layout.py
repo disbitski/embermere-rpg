@@ -75,11 +75,11 @@ class RouteLayoutTests(unittest.TestCase):
                     validate()
         trace.assert_not_called()
 
-    def validate_with_ramp_hits(self, wrong_ramp=None, height_error=0):
-        ramp_labels = ('Marshward_ArrivalRamp', 'Marshward_ReturnRamp')
-        ramps = tuple(SimpleNamespace(get_actor_label=lambda label=label: label)
-                      for label in ramp_labels)
-        platform = SimpleNamespace(get_actor_label=lambda: 'Marshward_ArrivalIsland')
+    def validate_with_ramp_hits(self, wrong_ramp=None, height_error=0, wrong_join=None, prefer_ramp=False):
+        ramp_labels = ('ArrivalRamp', 'ReturnRamp')
+        platform_labels = ('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')
+        actors = {label: SimpleNamespace(get_actor_label=lambda label=label: 'Marshward_' + label)
+                  for label in (*ramp_labels, *platform_labels, 'BasinCatch')}
 
         def trace(_world, start, end, *_):
             if start == (-1000, 650, 200):
@@ -88,23 +88,34 @@ class RouteLayoutTests(unittest.TestCase):
                 return None  # Horizontal clearance.
             x, y, top = start
             z = top - 300
+            join = None
+            if abs(x) <= 50 and y in (900, 1500):
+                join = 0 if y == 900 else 1
+            elif abs(y - 6400) <= 50 and x in (1500, 2100):
+                join = 2 if x == 1500 else 3
             if 900 < y < 1500 and abs(x) <= 50 and z > 0:
                 ramp = 0
             elif 1500 < x < 2100 and abs(y - 6400) <= 50 and 0 < z < 120:
                 ramp = 1
             else:
                 ramp = None
-            owner = platform if ramp is None or ramp == wrong_ramp else ramps[ramp]
+            if join is not None:
+                if join == wrong_join:
+                    label = 'BasinCatch'
+                else:
+                    label = ramp_labels[join // 2] if prefer_ramp else platform_labels[join]
+            else:
+                label = 'BasinCatch' if ramp is None or ramp == wrong_ramp else ramp_labels[ramp]
             actual_z = z + height_error if ramp == 0 else z
             return SimpleNamespace(to_dict=lambda: {
-                'impact_point': SimpleNamespace(z=actual_z), 'hit_actor': owner,
+                'impact_point': SimpleNamespace(z=actual_z), 'hit_actor': actors[label],
             })
 
         editor, actor_subsystem = object(), object()
         world = SimpleNamespace(get_path_name=lambda: self.layout['map'] + '.L_MarshwardCauseway_Greybox')
         subsystems = {
             editor: SimpleNamespace(get_editor_world=lambda: world),
-            actor_subsystem: SimpleNamespace(get_all_level_actors=lambda: [*ramps, platform]),
+            actor_subsystem: SimpleNamespace(get_all_level_actors=lambda: list(actors.values())),
         }
         unreal = SimpleNamespace(
             UnrealEditorSubsystem=editor, EditorActorSubsystem=actor_subsystem,
@@ -121,9 +132,15 @@ class RouteLayoutTests(unittest.TestCase):
             with self.subTest(ramp=label), self.assertRaisesRegex(AssertionError, 'Ramp support owner.*' + label):
                 self.validate_with_ramp_hits(wrong_ramp=ramp)
 
-    def test_ramp_interiors_accept_the_right_actors_without_locking_endpoint_owners(self):
-        with self.assertRaises(ReachedMarkerControl):
-            self.validate_with_ramp_hits()
+    def test_ramp_joins_accept_either_intended_owner(self):
+        for prefer_ramp in (False, True):
+            with self.subTest(prefer_ramp=prefer_ramp), self.assertRaises(ReachedMarkerControl):
+                self.validate_with_ramp_hits(prefer_ramp=prefer_ramp)
+
+    def test_correct_height_from_a_third_actor_is_rejected_at_every_join(self):
+        for join, platform in enumerate(('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')):
+            with self.subTest(platform=platform), self.assertRaisesRegex(AssertionError, 'Ramp join owner.*' + platform):
+                self.validate_with_ramp_hits(wrong_join=join)
 
     def test_correct_ramp_actor_cannot_bypass_height_tolerance(self):
         with self.assertRaisesRegex(AssertionError, 'Unexpected support'):

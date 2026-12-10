@@ -106,8 +106,8 @@ fixture, substituting platform hits at the correct height on either ramp
 let the route loop finish. The validator now requires the exact saved
 arrival or return ramp actor to be the first hit at all 36 existing ramp
 interior samples (six stations across three lanes per ramp). The 2 cm
-height check remains in force. Shared endpoints retain height-only checks
-because an adjoining surface can be coplanar there.
+height check remains in force. The interior rule does not require a ramp
+hit at a shared endpoint, where an adjoining surface can be coplanar.
 
 On December 9 all 94 selected host tests passed. In the initialized editor,
 `EMBERMERE_MARSHWARD_RAMP_SUPPORT_OWNERS_SUCCESS` confirmed the 36 exact
@@ -116,3 +116,22 @@ owners, and the existing route suite again passed 579 support rays,
 positions, tolerances, content, or save files changed. This is first-hit
 evidence at sampled points, not a continuous walk or capsule sweep across
 either ramp join.
+
+### Ramp Join Ownership
+
+Each shared endpoint now accepts the exact saved ramp or its specific
+neighbor: arrival island at the lower arrival join, span 01 at the upper
+arrival join, ruin island at the upper return join, and east return at the
+lower return join. The lower return readback hit the ramp in two lanes and
+the east platform in the third, so requiring only one owner would reject
+valid support. The same height from a third actor no longer passes. The
+existing height tolerance and probe positions remain unchanged.
+
+The host fixture accepted an unrelated actor on all four joins before the
+fix. The revised check rejects each substitution and accepts either intended
+owner. On December 10 all 95 selected host tests passed, and the initialized
+editor reported `EMBERMERE_MARSHWARD_RAMP_JOIN_OWNERS_SUCCESS`: 24 endpoint
+hits at 12 unique positions, visited from both adjoining legs. The 36
+interior owner checks, 579 support rays, 1,104 clearance rays, and all
+existing controls also passed. No maps or packages were changed. This
+still does not establish continuous player support or camera clearance.

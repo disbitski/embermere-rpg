@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-09
+Last updated: 2026-12-10
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -18,10 +18,10 @@ would otherwise be trapped in the original long conversation.
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
 The [Causeway ramp ownership check](MARSHWARD_REGRESSION.md#ramp-support-ownership)
-now requires the exact ramp actor at all 36 interior samples while keeping
-the height check at shared endpoints. All 94 selected host tests and the
-full live route suite passed. No content changed; walking the joins remains
-a hands-on check.
+requires the exact ramp actor at all 36 interior samples and accepts only
+the ramp or its specific adjoining surface at the shared endpoints. All
+95 selected host tests, 24 endpoint hits, and the full live route suite
+passed. No content changed; walking the joins remains a hands-on check.
 The [ordered Causeway route preflight](MARSHWARD_REGRESSION.md#ordered-route-preflight)
 rejects a loop that no longer closes or whose waypoints disagree with the
 authored ramps and platforms. All 91 selected host tests passed. The updated

@@ -6,10 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
-- Causeway [ramp support ownership](Docs/MARSHWARD_REGRESSION.md#ramp-support-ownership):
-  all 36 interior samples first hit their saved ramps, and all 94 selected
-  host tests plus the full live route suite passed. No map changed; a
-  hands-on walk across the joins is still open.
+- Causeway [ramp join ownership](Docs/MARSHWARD_REGRESSION.md#ramp-join-ownership):
+  all 24 endpoint hits came from the intended ramp or adjoining surface;
+  36 interior hits, 95 selected host tests and the full live suite passed.
+  No map changed; a hands-on walk across the joins is still open.
 - Causeway [ordered route preflight](Docs/MARSHWARD_REGRESSION.md#ordered-route-preflight)
   rejects open loops, reversed waypoint order, and ramp endpoint drift.
   All 91 selected host tests passed. The updated live route and dressing
