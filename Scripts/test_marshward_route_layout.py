@@ -1,4 +1,4 @@
-"""Regressions for the ordered Causeway route and ramp support."""
+"""Regressions for the ordered Causeway route, support, and clearance."""
 
 import json
 from pathlib import Path
@@ -75,7 +75,8 @@ class RouteLayoutTests(unittest.TestCase):
                     validate()
         trace.assert_not_called()
 
-    def validate_with_ramp_hits(self, wrong_ramp=None, height_error=0, wrong_join=None, prefer_ramp=False):
+    def validate_with_ramp_hits(self, wrong_ramp=None, height_error=0, wrong_join=None,
+                                prefer_ramp=False, clearance_trace=None):
         ramp_labels = ('ArrivalRamp', 'ReturnRamp')
         platform_labels = ('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')
         actors = {label: SimpleNamespace(get_actor_label=lambda label=label: 'Marshward_' + label)
@@ -85,7 +86,7 @@ class RouteLayoutTests(unittest.TestCase):
             if start == (-1000, 650, 200):
                 raise ReachedMarkerControl
             if start[:2] != end[:2]:
-                return None  # Horizontal clearance.
+                return clearance_trace(start, end) if clearance_trace else None
             x, y, top = start
             z = top - 300
             join = None
@@ -145,6 +146,22 @@ class RouteLayoutTests(unittest.TestCase):
     def test_correct_ramp_actor_cannot_bypass_height_tolerance(self):
         with self.assertRaisesRegex(AssertionError, 'Unexpected support'):
             self.validate_with_ramp_hits(height_error=2)
+
+    def test_blocked_clearance_reports_actor_leg_lane_height_and_impact(self):
+        for actor_label in ('Marshward_TestBlocker', None):
+            with self.subTest(actor_label=actor_label):
+                def clearance_trace(start, end):
+                    if (start, end) != ((-50, 100, 155), (-50, 200, 155)):
+                        return None
+                    blocker = SimpleNamespace(get_actor_label=lambda: actor_label) if actor_label else None
+                    impact = SimpleNamespace(x=-50, y=140, z=155)
+                    return SimpleNamespace(to_dict=lambda: {'hit_actor': blocker, 'impact_point': impact})
+
+                with self.assertRaisesRegex(AssertionError, 'Route blocked') as error:
+                    self.validate_with_ramp_hits(clearance_trace=clearance_trace)
+                for detail in ('leg 1', 'lane offset +50 cm', '155 cm above route',
+                               actor_label or '<unresolved actor>', '(-50.00, 140.00, 155.00)'):
+                    self.assertIn(detail, str(error.exception))
 
 
 if __name__ == "__main__":

@@ -135,3 +135,18 @@ hits at 12 unique positions, visited from both adjoining legs. The 36
 interior owner checks, 579 support rays, 1,104 clearance rays, and all
 existing controls also passed. No maps or packages were changed. This
 still does not establish continuous player support or camera clearance.
+
+## Blocked Clearance Diagnostics
+
+A blocked route-clearance ray now reports the first blocking actor label,
+the one-based route leg, signed lateral lane offset, probe height above the
+route, and world-space impact point in centimeters. If Unreal supplies a hit
+without a resolved actor, it reports that explicitly. The earlier error gave
+only the destination ground sample, which could be beyond the obstruction.
+
+The host fixture reproduces both a named blocker and an unresolved actor
+without modifying the map. All 96 selected host tests passed on December 11.
+The saved Causeway still passed 579 support rays, 1,104 clearance rays, and
+all controls in the initialized editor, with no dirty packages or Python
+errors. This changes failure reporting only; traces, collision, and physical
+playtest requirements are unchanged.

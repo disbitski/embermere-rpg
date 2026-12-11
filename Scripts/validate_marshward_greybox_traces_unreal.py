@@ -70,7 +70,17 @@ def main():
                 supports += 1
                 if previous:
                     for height in [95,155]:
-                        assert not trace((previous[0],previous[1],previous[2]+height),(x,y,z+height)), 'Route blocked: ' + str((x,y,z))
+                        obstruction = trace((previous[0],previous[1],previous[2]+height),(x,y,z+height))
+                        if obstruction:
+                            blocker = obstruction.to_dict()
+                            actor = blocker.get('hit_actor')
+                            label = actor.get_actor_label() if actor else '<unresolved actor>'
+                            point = blocker['impact_point']
+                            raise AssertionError(
+                                f'Route blocked on leg {leg + 1} (lane offset {offset:+d} cm, '
+                                f'{height} cm above route): {label} at '
+                                f'({point.x:.2f}, {point.y:.2f}, {point.z:.2f}) cm'
+                            )
                         clearance += 1
                 previous = (x,y,z)
     assert ramp_supports == 36, f'Expected 36 ramp interior supports, got {ramp_supports}'

@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway [clearance diagnostics](Docs/MARSHWARD_REGRESSION.md#blocked-clearance-diagnostics)
+  now identify the first blocker, route leg, lane, height, and impact point.
+  All 96 selected host tests and the full live route suite passed. No map
+  changed; hands-on traversal is still open.
 - Causeway [ramp join ownership](Docs/MARSHWARD_REGRESSION.md#ramp-join-ownership):
   all 24 endpoint hits came from the intended ramp or adjoining surface;
   36 interior hits, 95 selected host tests and the full live suite passed.
