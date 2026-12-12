@@ -76,13 +76,30 @@ class RouteLayoutTests(unittest.TestCase):
         trace.assert_not_called()
 
     def validate_with_ramp_hits(self, wrong_ramp=None, height_error=0, wrong_join=None,
-                                prefer_ramp=False, clearance_trace=None):
+                                prefer_ramp=False, clearance_trace=None,
+                                starts=(((0, 0, 100), 90),), reject_trace=False):
         ramp_labels = ('ArrivalRamp', 'ReturnRamp')
         platform_labels = ('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')
         actors = {label: SimpleNamespace(get_actor_label=lambda label=label: 'Marshward_' + label)
                   for label in (*ramp_labels, *platform_labels, 'BasinCatch')}
 
+        class PlayerStart:
+            def __init__(self, position, yaw):
+                self.position = SimpleNamespace(**dict(zip('xyz', position)))
+                self.rotation = SimpleNamespace(yaw=yaw)
+
+            def get_actor_label(self):
+                return 'PlayerStart'
+
+            def get_actor_location(self):
+                return self.position
+
+            def get_actor_rotation(self):
+                return self.rotation
+
         def trace(_world, start, end, *_):
+            if reject_trace:
+                raise AssertionError('Invalid PlayerStart reached a collision trace')
             if start == (-1000, 650, 200):
                 raise ReachedMarkerControl
             if start[:2] != end[:2]:
@@ -114,12 +131,14 @@ class RouteLayoutTests(unittest.TestCase):
 
         editor, actor_subsystem = object(), object()
         world = SimpleNamespace(get_path_name=lambda: self.layout['map'] + '.L_MarshwardCauseway_Greybox')
+        level_actors = [*actors.values(), *(PlayerStart(*spec) for spec in starts)]
         subsystems = {
             editor: SimpleNamespace(get_editor_world=lambda: world),
-            actor_subsystem: SimpleNamespace(get_all_level_actors=lambda: list(actors.values())),
+            actor_subsystem: SimpleNamespace(get_all_level_actors=lambda: level_actors),
         }
         unreal = SimpleNamespace(
             UnrealEditorSubsystem=editor, EditorActorSubsystem=actor_subsystem,
+            PlayerStart=PlayerStart,
             get_editor_subsystem=subsystems.__getitem__, log=Mock(),
             SystemLibrary=SimpleNamespace(line_trace_single=trace), Vector=lambda *xyz: xyz,
             TraceTypeQuery=SimpleNamespace(ECC_VISIBILITY=0), DrawDebugTrace=SimpleNamespace(NONE=0),
@@ -127,6 +146,21 @@ class RouteLayoutTests(unittest.TestCase):
         with patch.dict(sys.modules, unreal=unreal):
             validate = runpy.run_path(str(SCRIPTS / 'validate_marshward_greybox_traces_unreal.py'))['main']
             validate()
+
+    def test_live_route_requires_exactly_one_player_start(self):
+        correct = ((0, 0, 100), 90)
+        for starts in ((), (correct, correct)):
+            with self.subTest(count=len(starts)), self.assertRaisesRegex(AssertionError, 'Expected one PlayerStart'):
+                self.validate_with_ramp_hits(starts=starts, reject_trace=True)
+
+    def test_live_route_rejects_player_start_off_arrival_origin(self):
+        for position in ((10, 0, 100), (0, 10, 100), (0, 0, 110)):
+            with self.subTest(position=position), self.assertRaisesRegex(AssertionError, 'PlayerStart position'):
+                self.validate_with_ramp_hits(starts=((position, 90),), reject_trace=True)
+
+    def test_live_route_rejects_player_start_facing_away(self):
+        with self.assertRaisesRegex(AssertionError, 'PlayerStart yaw'):
+            self.validate_with_ramp_hits(starts=(((0, 0, 100), -90),), reject_trace=True)
 
     def test_matching_height_from_wrong_actor_does_not_certify_either_ramp(self):
         for ramp, label in enumerate(('ArrivalRamp', 'ReturnRamp')):

@@ -14,6 +14,19 @@ def main():
     require_route = runpy.run_path(str(Path(__file__).with_name('marshward_route_clearance.py')))['require_ordered_route']
     route = require_route(layout)
     level_actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
+    starts = [actor for actor in level_actors if isinstance(actor, unreal.PlayerStart)]
+    assert len(starts) == 1, f'Expected one PlayerStart, got {len(starts)}'
+    x, y, z = route[0]
+    expected_position = (x, y, z + 100)
+    position = starts[0].get_actor_location()
+    actual_position = (position.x, position.y, position.z)
+    assert all(abs(actual - expected) < 0.1 for actual, expected in zip(actual_position, expected_position)), (
+        f'PlayerStart position must match the arrival origin plus 100 cm: expected {expected_position}, got {actual_position}'
+    )
+    next_x, next_y, _ = route[1]
+    expected_yaw = math.degrees(math.atan2(next_y - y, next_x - x))
+    yaw = starts[0].get_actor_rotation().yaw
+    assert abs(yaw - expected_yaw) < 0.1, f'PlayerStart yaw must face the first route leg: expected {expected_yaw}, got {yaw}'
     labels = [actor.get_actor_label() for actor in level_actors]
     actors = dict(zip(labels, level_actors))
     ramp_labels = {1: 'Marshward_ArrivalRamp', 5: 'Marshward_ReturnRamp'}
@@ -224,6 +237,7 @@ def main():
     unreal.log('EMBERMERE_MARSHWARD_TERRAIN_TRACES_SUCCESS: 6 solid terrain support controls including 2 shelves')
     unreal.log('EMBERMERE_MARSHWARD_RAMP_SUPPORT_OWNERS_SUCCESS: 36 interior first hits on the two saved ramps')
     unreal.log('EMBERMERE_MARSHWARD_RAMP_JOIN_OWNERS_SUCCESS: 24 endpoint first hits at 12 positions on their ramp or adjoining surface')
+    unreal.log('EMBERMERE_MARSHWARD_ROUTE_START_SUCCESS: one PlayerStart at the arrival origin plus 100 cm, facing the first route leg')
     unreal.log('EMBERMERE_MARSHWARD_TRACES_SUCCESS: {} support rays, {} clearance rays, positive marker control'.format(supports,clearance))
 
 

@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-11
+Last updated: 2026-12-12
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,10 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [live Causeway PlayerStart check](MARSHWARD_REGRESSION.md#live-playerstart-route-alignment)
+requires one start at the arrival origin plus 100 cm, facing the first leg.
+All 99 selected host tests and the live route and dressing checks passed
+without changing either map. This checks the editor actor, not a spawned pawn.
 The [Causeway clearance diagnostic](MARSHWARD_REGRESSION.md#blocked-clearance-diagnostics)
 reports the first blocker and its leg, lane, height, and impact point.
 All 96 selected host tests and the full live route suite passed with no

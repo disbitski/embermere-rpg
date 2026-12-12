@@ -150,3 +150,22 @@ The saved Causeway still passed 579 support rays, 1,104 clearance rays, and
 all controls in the initialized editor, with no dirty packages or Python
 errors. This changes failure reporting only; traces, collision, and physical
 playtest requirements are unchanged.
+
+## Live PlayerStart Route Alignment
+
+The fresh-package validator already checked the saved start; the live route
+validator previously reached its first collision trace with a missing,
+duplicate, shifted, or reversed PlayerStart. The live preflight now requires
+exactly one PlayerStart at the first route waypoint plus 100 cm of elevation,
+facing the first leg. The saved layout therefore expects (0, 0, 100) and a
+yaw of 90 degrees, using the existing strict 0.1 cm per-axis and 0.1 degree
+tolerances. No spawn transform, route sample, or package contract changed.
+
+On December 12 the isolated host cases failed before the fix and passed
+after it. All 99 selected host tests passed. In the settled editor,
+`EMBERMERE_MARSHWARD_ROUTE_START_SUCCESS` passed along with 579 support
+rays, 1,104 clearance rays, all existing controls, and the 17-mesh,
+31-placement dressing check. The accepted run logged no Python errors
+and ended outside PIE with no dirty packages. Both maps and the protected
+files matched their original hashes. This is a read-only initialized
+check, not proof of actual pawn spawn, movement, or a fresh package run.

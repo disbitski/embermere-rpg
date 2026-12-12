@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway [live PlayerStart preflight](Docs/MARSHWARD_REGRESSION.md#live-playerstart-route-alignment)
+  now requires one start aligned with the arrival origin and first walking
+  leg before tracing. All 99 selected host tests and the live route and
+  dressing checks passed. No map changed; hands-on startup and walking
+  remain separate checks.
 - Causeway [clearance diagnostics](Docs/MARSHWARD_REGRESSION.md#blocked-clearance-diagnostics)
   now identify the first blocker, route leg, lane, height, and impact point.
   All 96 selected host tests and the full live route suite passed. No map
