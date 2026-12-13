@@ -169,3 +169,27 @@ rays, 1,104 clearance rays, all existing controls, and the 17-mesh,
 and ended outside PIE with no dirty packages. Both maps and the protected
 files matched their original hashes. This is a read-only initialized
 check, not proof of actual pawn spawn, movement, or a fresh package run.
+
+## Arrival Origin Support
+
+The route leaves and returns to the arrival origin at (0, 0, 0). Its
+existing three-lane endpoint probes visit five positions: the center
+twice and the points 50 cm to either side on each axis. All six first hits
+in the settled editor were the saved Arrival Island at Z=0. The South
+Return starts at X=100 cm, so it is not an alternate owner at these points.
+The separate arrival-vista ground check at (500, -450, 0) still accepts
+either original surface at their coplanar overlap.
+
+An isolated host fixture substituted a wrong actor at the right height
+for each of the six endpoint hits in turn. The old validator reached
+the marker control each time. The new check requires the exact Arrival
+Island actor without changing the existing 2 cm tolerance or probe
+positions. All 100 selected host tests passed.
+
+On December 13, `EMBERMERE_MARSHWARD_ORIGIN_SUPPORT_OWNER_SUCCESS`
+confirmed all six hits. The settled editor also passed the full 579
+support / 1,104 clearance suite, all existing controls, and the 17-mesh,
+31-placement dressing check. No Python errors or dirty packages were
+reported in the run. Both maps and protected files remained byte-for-byte
+unchanged. This proves sampled editor-world support, not a spawned
+pawn's footing or a hands-on walk.

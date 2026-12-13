@@ -77,7 +77,8 @@ class RouteLayoutTests(unittest.TestCase):
 
     def validate_with_ramp_hits(self, wrong_ramp=None, height_error=0, wrong_join=None,
                                 prefer_ramp=False, clearance_trace=None,
-                                starts=(((0, 0, 100), 90),), reject_trace=False):
+                                starts=(((0, 0, 100), 90),), reject_trace=False,
+                                wrong_origin_hit=None):
         ramp_labels = ('ArrivalRamp', 'ReturnRamp')
         platform_labels = ('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')
         actors = {label: SimpleNamespace(get_actor_label=lambda label=label: 'Marshward_' + label)
@@ -97,7 +98,10 @@ class RouteLayoutTests(unittest.TestCase):
             def get_actor_rotation(self):
                 return self.rotation
 
+        origin_hits = 0
+
         def trace(_world, start, end, *_):
+            nonlocal origin_hits
             if reject_trace:
                 raise AssertionError('Invalid PlayerStart reached a collision trace')
             if start == (-1000, 650, 200):
@@ -117,7 +121,10 @@ class RouteLayoutTests(unittest.TestCase):
                 ramp = 1
             else:
                 ramp = None
-            if join is not None:
+            if z == 0 and (x, y) in ((-50, 0), (0, 0), (50, 0), (0, -50), (0, 50)):
+                label = 'BasinCatch' if origin_hits == wrong_origin_hit else 'ArrivalIsland'
+                origin_hits += 1
+            elif join is not None:
                 if join == wrong_join:
                     label = 'BasinCatch'
                 else:
@@ -161,6 +168,13 @@ class RouteLayoutTests(unittest.TestCase):
     def test_live_route_rejects_player_start_facing_away(self):
         with self.assertRaisesRegex(AssertionError, 'PlayerStart yaw'):
             self.validate_with_ramp_hits(starts=(((0, 0, 100), -90),), reject_trace=True)
+
+    def test_matching_height_from_wrong_actor_is_rejected_at_each_origin_sample(self):
+        for hit in range(6):
+            with self.subTest(hit=hit), self.assertRaisesRegex(
+                AssertionError, 'Arrival origin support owner.*Marshward_ArrivalIsland.*Marshward_BasinCatch'
+            ):
+                self.validate_with_ramp_hits(wrong_origin_hit=hit)
 
     def test_matching_height_from_wrong_actor_does_not_certify_either_ramp(self):
         for ramp, label in enumerate(('ArrivalRamp', 'ReturnRamp')):

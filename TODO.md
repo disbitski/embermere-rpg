@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway [arrival origin support](Docs/MARSHWARD_REGRESSION.md#arrival-origin-support)
+  now requires the exact Arrival Island under all six route start/finish
+  probes. All 100 selected host tests and the live route and dressing
+  checks passed. No map changed; hands-on footing is still open.
 - Causeway [live PlayerStart preflight](Docs/MARSHWARD_REGRESSION.md#live-playerstart-route-alignment)
   now requires one start aligned with the arrival origin and first walking
   leg before tracing. All 99 selected host tests and the live route and

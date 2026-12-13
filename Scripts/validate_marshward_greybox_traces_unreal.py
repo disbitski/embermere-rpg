@@ -29,10 +29,11 @@ def main():
     assert abs(yaw - expected_yaw) < 0.1, f'PlayerStart yaw must face the first route leg: expected {expected_yaw}, got {yaw}'
     labels = [actor.get_actor_label() for actor in level_actors]
     actors = dict(zip(labels, level_actors))
+    arrival_label = 'Marshward_ArrivalIsland'
     ramp_labels = {1: 'Marshward_ArrivalRamp', 5: 'Marshward_ReturnRamp'}
     # Waypoint indices are fixed by the ordered route preflight.
     join_labels = {
-        1: (ramp_labels[1], 'Marshward_ArrivalIsland'),
+        1: (ramp_labels[1], arrival_label),
         2: (ramp_labels[1], 'Marshward_Span01'),
         5: (ramp_labels[5], 'Marshward_RuinIsland'),
         6: (ramp_labels[5], 'Marshward_EastReturn'),
@@ -44,7 +45,7 @@ def main():
         return unreal.SystemLibrary.line_trace_single(world, unreal.Vector(*a), unreal.Vector(*b),
             unreal.TraceTypeQuery.ECC_VISIBILITY, False, list(ignore), unreal.DrawDebugTrace.NONE, True)
 
-    supports = clearance = ramp_supports = join_supports = 0
+    supports = clearance = ramp_supports = join_supports = origin_supports = 0
     for leg, (start,end) in enumerate(zip(route,route[1:])):
         ramp_label = ramp_labels.get(leg)
         length = math.dist(start,end)
@@ -66,8 +67,13 @@ def main():
                 assert abs(actual.z-z)<2, 'Unexpected support: ' + str(actual)
                 owners = ()
                 if index == 0 or index == count:
-                    owners = join_labels.get(leg + (index == count), ())
-                    if owners:
+                    waypoint = leg + (index == count)
+                    if waypoint in (0, len(route) - 1):
+                        owners = (arrival_label,)
+                        check = 'Arrival origin support owner'
+                        origin_supports += 1
+                    elif waypoint in join_labels:
+                        owners = join_labels[waypoint]
                         check = 'Ramp join owner'
                         join_supports += 1
                 elif ramp_label:
@@ -98,6 +104,7 @@ def main():
                 previous = (x,y,z)
     assert ramp_supports == 36, f'Expected 36 ramp interior supports, got {ramp_supports}'
     assert join_supports == 24, f'Expected 24 ramp join supports, got {join_supports}'
+    assert origin_supports == 6, f'Expected 6 arrival origin supports, got {origin_supports}'
     control = trace((-1000,650,200),(-500,650,200))
     assert control and control.to_dict()['hit_actor'].get_actor_label() == 'Marshward_ArrivalMarker'
     dressing = json.loads(Path('/Users/wizard/Documents/Unreal Game/ArtSource/Blender/Environment/MarshwardMarsh/placements.json').read_text())
@@ -238,6 +245,7 @@ def main():
     unreal.log('EMBERMERE_MARSHWARD_RAMP_SUPPORT_OWNERS_SUCCESS: 36 interior first hits on the two saved ramps')
     unreal.log('EMBERMERE_MARSHWARD_RAMP_JOIN_OWNERS_SUCCESS: 24 endpoint first hits at 12 positions on their ramp or adjoining surface')
     unreal.log('EMBERMERE_MARSHWARD_ROUTE_START_SUCCESS: one PlayerStart at the arrival origin plus 100 cm, facing the first route leg')
+    unreal.log('EMBERMERE_MARSHWARD_ORIGIN_SUPPORT_OWNER_SUCCESS: 6 endpoint first hits at 5 positions on the saved arrival island')
     unreal.log('EMBERMERE_MARSHWARD_TRACES_SUCCESS: {} support rays, {} clearance rays, positive marker control'.format(supports,clearance))
 
 
