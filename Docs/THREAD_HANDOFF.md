@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-13
+Last updated: 2026-12-14
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,11 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [Causeway startup readback](MARSHWARD_TRAVERSAL_CANDIDATE.md#settled-pawn-on-arrival)
+observed the normal Human Warrior pawn grounded at (0, 0, 90.150), facing
+90 degrees over the Arrival Island, with no movement input or spawn
+override. PIE stopped and the live route and dressing checks passed.
+No map or gameplay change; hands-on traversal remains open.
 The [Causeway origin support check](MARSHWARD_REGRESSION.md#arrival-origin-support)
 requires the exact Arrival Island at all six existing start/finish support
 hits. All 100 selected host tests and settled route and dressing checks

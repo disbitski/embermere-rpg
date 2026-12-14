@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway [normal PIE startup readback](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md#settled-pawn-on-arrival)
+  confirmed a possessed, grounded Human Warrior at the arrival origin,
+  facing the crossing. PIE stopped and the live route and dressing checks
+  passed. No content changed; first-visit walking and camera feel remain open.
 - Causeway [arrival origin support](Docs/MARSHWARD_REGRESSION.md#arrival-origin-support)
   now requires the exact Arrival Island under all six route start/finish
   probes. All 100 selected host tests and the live route and dressing

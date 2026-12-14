@@ -21,6 +21,7 @@ are visual only; the original dry catch at Z=-120 remains solid.
 | [November 29 fresh package regression](MARSHWARD_REGRESSION.md) | Fresh Unreal process exited zero with the 21-package, 53-placement, full-width plus 75 cm buffer, marker parity and wet-peat checks. | Saved layout and collision ownership, not input or player feel. |
 | November 30 live refresh | All 80 focused host tests passed. The settled map passed 579 support and 1,104 clearance rays, the positive marker control, all earlier art and route probes, plus lighting and budget audits. | Sampled geometry does not certify player-volume clearance, painted contrast or dynamic occlusion. |
 | November 30 PIE smoke | Normal in-viewport PIE reached the Human Warrior HUD through Unreal Slate: level 1, 100/100 HP, 50/50 mana. PIE stopped cleanly. | Startup through the HUD only. No movement, physical input or player-camera acceptance was claimed. |
+| [December 14 startup readback](#settled-pawn-on-arrival) | The local controller possessed a grounded Human Warrior on the Arrival Island at the expected horizontal origin and heading. | One settled pose after confirmation, not the spawn frame or a hands-on walk. |
 
 The current inventory is unchanged: 9,558 placed LOD0 triangles, 91 sections,
 13 effective materials, 37 BlockAll and 16 NoCollision actors. The live log
@@ -29,6 +30,31 @@ marker and `NOV30_CANDIDATE_FINAL_CLEAN`, with no November 30 Python errors.
 Causeway was left All Saved outside PIE. Both maps, all 76 tracked Causeway
 source files and the protected save/keeper files are unchanged. No new import,
 fresh package process, native run or Fenwatch suite was needed for this review.
+
+## Settled Pawn On Arrival
+
+On December 14, normal in-viewport PIE started on Causeway with no spawn
+override. An Unreal Slate Enter press confirmed the fresh Human Warrior,
+and the HUD showed level 1, 100/100 HP and 50/50 mana. No movement input
+was sent and Chronicle was not used. The readback used the PIE world
+`/Game/Maps/UEDPIE_0_L_MarshwardCauseway_Greybox`, not the editor world.
+
+| Observation | Readback |
+| --- | --- |
+| Saved start in the PIE copy | (0, 0, 100) cm, yaw 90 degrees |
+| Possession | Local `EmbermerePlayerController` owned the `EmbermereCharacter` |
+| Settled pose | (0, 0, 90.150) cm; pawn and controller yaw 90 degrees |
+| Movement and capsule | Grounded, zero velocity, 88 cm half-height, capsule bottom at Z=2.150 cm |
+| Unfiltered downward Visibility ray | First hit `Marshward_ArrivalIsland` at Z=0 |
+
+The settled capsule center is not expected to remain at the PlayerStart
+actor's Z=100. This measurement does not reconstruct how it got to the
+floor or establish player movement, camera clearance, or cooked startup.
+It provided no reason to move the start or change gameplay. PIE stopped,
+and a new editor-world run passed 579 support rays, 1,104 clearance rays,
+all existing controls, and the 17-mesh/31-placement dressing check. Both
+maps and protected files stayed unchanged; the editor ended with no
+dirty packages and no active PIE session.
 
 ## Southern Turn Camera Samples
 
