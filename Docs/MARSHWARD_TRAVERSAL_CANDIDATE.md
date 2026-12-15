@@ -22,6 +22,7 @@ are visual only; the original dry catch at Z=-120 remains solid.
 | November 30 live refresh | All 80 focused host tests passed. The settled map passed 579 support and 1,104 clearance rays, the positive marker control, all earlier art and route probes, plus lighting and budget audits. | Sampled geometry does not certify player-volume clearance, painted contrast or dynamic occlusion. |
 | November 30 PIE smoke | Normal in-viewport PIE reached the Human Warrior HUD through Unreal Slate: level 1, 100/100 HP, 50/50 mana. PIE stopped cleanly. | Startup through the HUD only. No movement, physical input or player-camera acceptance was claimed. |
 | [December 14 startup readback](#settled-pawn-on-arrival) | The local controller possessed a grounded Human Warrior on the Arrival Island at the expected horizontal origin and heading. | One settled pose after confirmation, not the spawn frame or a hands-on walk. |
+| [December 15 active camera readback](#active-camera-on-arrival) | The PIE camera stayed at its full arm length, with the ramp and span entry projected on the horizontal centerline. | Numeric placement only; the available capture included editor-only markers. |
 
 The current inventory is unchanged: 9,558 placed LOD0 triangles, 91 sections,
 13 effective materials, 37 BlockAll and 16 NoCollision actors. The live log
@@ -55,6 +56,37 @@ and a new editor-world run passed 579 support rays, 1,104 clearance rays,
 all existing controls, and the 17-mesh/31-placement dressing check. Both
 maps and protected files stayed unchanged; the editor ended with no
 dirty packages and no active PIE session.
+
+## Active Camera On Arrival
+
+On December 15, normal in-viewport PIE reached the fresh Human Warrior HUD
+through the picker. No movement, camera override, or Chronicle action was
+used. The live PlayerCameraManager targeted the possessed character and
+matched its FollowCamera location at (0, -450, 90.15) cm. Pitch and roll
+were zero, yaw was 90 degrees, and FOV was 90 degrees. The 450 cm spring
+arm was at full length with no collision correction.
+
+The local player's projection placed these authored points inside the
+3062 by 1791 pixel viewport (rounded to the nearest pixel):
+
+| Sample | World XYZ (cm) | Viewport XY (px) |
+| --- | --- | --- |
+| Arrival ramp foot | (0, 900, 0) | (1531, 1002) |
+| First span entry | (0, 1500, 120) | (1531, 871) |
+| West ruin pillar | (-500, 6800, 570) | (1641, 790) |
+| East ruin pillar | (500, 6800, 470) | (1421, 812) |
+| Lintel | (-280, 6800, 1050) | (1592, 685) |
+
+The ramp and span points were horizontally centered; the pillar points
+fell to either side. Projection does not show whether points are hidden
+by the player mesh, terrain, or HUD. The viewport-only capture taken
+during PIE included the editor PlayerStart icon and axis gizmo, so it is
+not accepted as a gameplay frame. Actual player-view readability and
+camera motion still need hands-on review. No camera settings were changed.
+
+After PIE stopped, 579 support rays, 1,104 clearance rays, all route
+controls and the 17-mesh/31-placement dressing check passed. The editor
+ended with no dirty packages; both maps and protected files were unchanged.
 
 ## Southern Turn Camera Samples
 

@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway [active arrival camera](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md#active-camera-on-arrival)
+  had no spring-arm pull-in and projected the ramp and span on center in
+  normal PIE. Live route and dressing checks passed afterward. Gameplay
+  visibility and moving-camera feel still need a hands-on check.
 - Causeway [normal PIE startup readback](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md#settled-pawn-on-arrival)
   confirmed a possessed, grounded Human Warrior at the arrival origin,
   facing the crossing. PIE stopped and the live route and dressing checks
