@@ -78,7 +78,7 @@ class RouteLayoutTests(unittest.TestCase):
     def validate_with_ramp_hits(self, wrong_ramp=None, height_error=0, wrong_join=None,
                                 prefer_ramp=False, clearance_trace=None,
                                 starts=(((0, 0, 100), 90),), reject_trace=False,
-                                wrong_origin_hit=None):
+                                wrong_origin_hit=None, unwalkable_ramp=None):
         ramp_labels = ('ArrivalRamp', 'ReturnRamp')
         platform_labels = ('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')
         actors = {label: SimpleNamespace(get_actor_label=lambda label=label: 'Marshward_' + label)
@@ -132,12 +132,27 @@ class RouteLayoutTests(unittest.TestCase):
             else:
                 label = 'BasinCatch' if ramp is None or ramp == wrong_ramp else ramp_labels[ramp]
             actual_z = z + height_error if ramp == 0 else z
-            return SimpleNamespace(to_dict=lambda: {
-                'impact_point': SimpleNamespace(z=actual_z), 'hit_actor': actors[label],
-            })
+            return SimpleNamespace(
+                walkable=ramp is None or ramp != unwalkable_ramp,
+                to_dict=lambda: {
+                    'impact_point': SimpleNamespace(z=actual_z),
+                    'impact_normal': SimpleNamespace(z=0.980581),
+                    'hit_actor': actors[label],
+                },
+            )
 
         editor, actor_subsystem = object(), object()
-        world = SimpleNamespace(get_path_name=lambda: self.layout['map'] + '.L_MarshwardCauseway_Greybox')
+        mode_class, pawn_class = object(), object()
+        movement = SimpleNamespace(is_walkable=lambda hit: hit.walkable, get_walkable_floor_z=lambda: 0.71)
+        defaults = {
+            mode_class: SimpleNamespace(get_editor_property={'default_pawn_class': pawn_class}.__getitem__),
+            pawn_class: SimpleNamespace(get_editor_property={'character_movement': movement}.__getitem__),
+        }
+        settings = SimpleNamespace(get_editor_property={'default_game_mode': mode_class}.__getitem__)
+        world = SimpleNamespace(
+            get_path_name=lambda: self.layout['map'] + '.L_MarshwardCauseway_Greybox',
+            get_world_settings=lambda: settings,
+        )
         level_actors = [*actors.values(), *(PlayerStart(*spec) for spec in starts)]
         subsystems = {
             editor: SimpleNamespace(get_editor_world=lambda: world),
@@ -147,6 +162,7 @@ class RouteLayoutTests(unittest.TestCase):
             UnrealEditorSubsystem=editor, EditorActorSubsystem=actor_subsystem,
             PlayerStart=PlayerStart,
             get_editor_subsystem=subsystems.__getitem__, log=Mock(),
+            get_default_object=defaults.__getitem__,
             SystemLibrary=SimpleNamespace(line_trace_single=trace), Vector=lambda *xyz: xyz,
             TraceTypeQuery=SimpleNamespace(ECC_VISIBILITY=0), DrawDebugTrace=SimpleNamespace(NONE=0),
         )
@@ -194,6 +210,11 @@ class RouteLayoutTests(unittest.TestCase):
     def test_correct_ramp_actor_cannot_bypass_height_tolerance(self):
         with self.assertRaisesRegex(AssertionError, 'Unexpected support'):
             self.validate_with_ramp_hits(height_error=2)
+
+    def test_correct_ramp_owner_and_height_cannot_bypass_native_walkability(self):
+        for ramp, label in enumerate(('ArrivalRamp', 'ReturnRamp')):
+            with self.subTest(ramp=label), self.assertRaisesRegex(AssertionError, 'Unwalkable ramp support.*' + label):
+                self.validate_with_ramp_hits(unwalkable_ramp=ramp)
 
     def test_blocked_clearance_reports_actor_leg_lane_height_and_impact(self):
         for actor_label in ('Marshward_TestBlocker', None):

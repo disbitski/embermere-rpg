@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,11 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [Causeway ramp walkability check](MARSHWARD_REGRESSION.md#ramp-interior-walkability)
+now applies the configured pawn's native slope test to the 36 existing
+interior hits. All 101 selected host tests and live route and dressing
+checks passed. No map or movement change; crossing ramp joins with a
+moving pawn is still unverified.
 The [Causeway live camera readback](MARSHWARD_TRAVERSAL_CANDIDATE.md#active-camera-on-arrival)
 measured a full 450 cm arm and on-center ramp and span projections in
 normal PIE. The editor-marked capture did not verify gameplay visibility.

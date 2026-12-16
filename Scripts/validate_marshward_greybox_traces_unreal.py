@@ -7,6 +7,20 @@ from pathlib import Path
 import unreal
 
 
+def configured_movement(world):
+    mode_class = world.get_world_settings().get_editor_property('default_game_mode')
+    if not mode_class:
+        settings = unreal.get_default_object(unreal.GameMapsSettings)
+        mode_path = settings.get_editor_property('global_default_game_mode').to_dict()['path_string']
+        mode_class = unreal.load_class(None, mode_path)
+    assert mode_class, 'No configured game mode for ramp walkability'
+    pawn_class = unreal.get_default_object(mode_class).get_editor_property('default_pawn_class')
+    assert pawn_class, 'No configured pawn for ramp walkability'
+    movement = unreal.get_default_object(pawn_class).get_editor_property('character_movement')
+    assert movement, 'Configured pawn has no character movement component'
+    return movement
+
+
 def main():
     world = unreal.get_editor_subsystem(unreal.UnrealEditorSubsystem).get_editor_world()
     assert world.get_path_name().startswith('/Game/Maps/L_MarshwardCauseway_Greybox.')
@@ -40,12 +54,14 @@ def main():
     }
     for label in sorted({label for pair in join_labels.values() for label in pair}):
         assert labels.count(label) == 1, 'Expected one ramp or adjoining actor: ' + label
+    movement = configured_movement(world)
 
     def trace(a,b,ignore=()):
         return unreal.SystemLibrary.line_trace_single(world, unreal.Vector(*a), unreal.Vector(*b),
             unreal.TraceTypeQuery.ECC_VISIBILITY, False, list(ignore), unreal.DrawDebugTrace.NONE, True)
 
-    supports = clearance = ramp_supports = join_supports = origin_supports = 0
+    supports = clearance = join_supports = origin_supports = 0
+    ramp_normal_zs = []
     for leg, (start,end) in enumerate(zip(route,route[1:])):
         ramp_label = ramp_labels.get(leg)
         length = math.dist(start,end)
@@ -66,6 +82,7 @@ def main():
                 actual = hit_data['impact_point']
                 assert abs(actual.z-z)<2, 'Unexpected support: ' + str(actual)
                 owners = ()
+                ramp_interior = ramp_label and 0 < index < count
                 if index == 0 or index == count:
                     waypoint = leg + (index == count)
                     if waypoint in (0, len(route) - 1):
@@ -76,16 +93,21 @@ def main():
                         owners = join_labels[waypoint]
                         check = 'Ramp join owner'
                         join_supports += 1
-                elif ramp_label:
+                elif ramp_interior:
                     owners = (ramp_label,)
                     check = 'Ramp support owner'
-                    ramp_supports += 1
                 if owners:
                     owner = hit_data['hit_actor']
                     actual_label = owner.get_actor_label() if owner else None
                     assert any(owner == actors[label] for label in owners), (
                         f'{check} at {(x, y, z)}: expected {" or ".join(owners)}, got {actual_label}'
                     )
+                if ramp_interior:
+                    normal_z = hit_data['impact_normal'].z
+                    assert movement.is_walkable(hit), (
+                        f'Unwalkable ramp support: {ramp_label} at {(x, y, z)}, impact normal Z {normal_z:.6f}'
+                    )
+                    ramp_normal_zs.append(normal_z)
                 supports += 1
                 if previous:
                     for height in [95,155]:
@@ -102,7 +124,7 @@ def main():
                             )
                         clearance += 1
                 previous = (x,y,z)
-    assert ramp_supports == 36, f'Expected 36 ramp interior supports, got {ramp_supports}'
+    assert len(ramp_normal_zs) == 36, f'Expected 36 walkable ramp interiors, got {len(ramp_normal_zs)}'
     assert join_supports == 24, f'Expected 24 ramp join supports, got {join_supports}'
     assert origin_supports == 6, f'Expected 6 arrival origin supports, got {origin_supports}'
     control = trace((-1000,650,200),(-500,650,200))
@@ -243,6 +265,8 @@ def main():
     unreal.log('EMBERMERE_MARSHWARD_ROCK_TRACES_SUCCESS: 12 stone controls, 12 underlying basin supports; only support diagnostics ignore own cluster')
     unreal.log('EMBERMERE_MARSHWARD_TERRAIN_TRACES_SUCCESS: 6 solid terrain support controls including 2 shelves')
     unreal.log('EMBERMERE_MARSHWARD_RAMP_SUPPORT_OWNERS_SUCCESS: 36 interior first hits on the two saved ramps')
+    unreal.log(f'EMBERMERE_MARSHWARD_RAMP_WALKABILITY_SUCCESS: 36 native walkable hits, impact normal Z '
+               f'{min(ramp_normal_zs):.6f}..{max(ramp_normal_zs):.6f}, default floor Z {movement.get_walkable_floor_z():.6f}')
     unreal.log('EMBERMERE_MARSHWARD_RAMP_JOIN_OWNERS_SUCCESS: 24 endpoint first hits at 12 positions on their ramp or adjoining surface')
     unreal.log('EMBERMERE_MARSHWARD_ROUTE_START_SUCCESS: one PlayerStart at the arrival origin plus 100 cm, facing the first route leg')
     unreal.log('EMBERMERE_MARSHWARD_ORIGIN_SUPPORT_OWNER_SUCCESS: 6 endpoint first hits at 5 positions on the saved arrival island')

@@ -136,6 +136,31 @@ interior owner checks, 579 support rays, 1,104 clearance rays, and all
 existing controls also passed. No maps or packages were changed. This
 still does not establish continuous player support or camera clearance.
 
+### Ramp Interior Walkability
+
+The same 36 interior support hits now have to pass the configured pawn's
+native `CharacterMovementComponent.IsWalkable` check as well as ownership
+and height. The validator uses the movement component on the map's
+configured default pawn class, without spawning a pawn or changing the
+sample positions, trace channel, or tolerances. Ramp join ownership
+remains a separate check.
+
+On December 16 both ramp tops returned an impact normal Z of 0.980581
+(about 11.31 degrees from flat), against the pawn's default threshold of
+0.710000 (about 44.77 degrees from flat). The native check accepted the
+ramp samples and rejected a separate side hit on the Arrival Waymarker
+with normal Z=0. The host regression first showed that the old validator
+would accept a hit with the correct owner and height even when the
+movement check rejected it; the new validator rejects that case on both
+ramps. All 101 selected host tests passed.
+
+The settled editor reported `EMBERMERE_MARSHWARD_RAMP_WALKABILITY_SUCCESS`
+for all 36 hits, plus the full 579 support / 1,104 clearance route suite
+and 17-mesh/31-placement dressing check. No Python errors or dirty
+packages were reported for the run. Both maps and protected files were
+unchanged. The slope test applies to these ray hits, not capsule travel,
+step-up at a join, or a hands-on walk.
+
 ## Blocked Clearance Diagnostics
 
 A blocked route-clearance ray now reports the first blocking actor label,

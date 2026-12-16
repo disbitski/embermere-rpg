@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway [ramp interior walkability](Docs/MARSHWARD_REGRESSION.md#ramp-interior-walkability)
+  now checks all 36 sampled ramp hits with the configured pawn's native
+  floor test. All 101 selected host tests and live route and dressing checks
+  passed. No maps or movement settings changed; hands-on traversal remains open.
 - Causeway [active arrival camera](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md#active-camera-on-arrival)
   had no spring-arm pull-in and projected the ramp and span on center in
   normal PIE. Live route and dressing checks passed afterward. Gameplay
