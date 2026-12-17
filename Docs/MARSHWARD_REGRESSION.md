@@ -161,6 +161,31 @@ packages were reported for the run. Both maps and protected files were
 unchanged. The slope test applies to these ray hits, not capsule travel,
 step-up at a join, or a hands-on walk.
 
+## Crossing Deck Join Support
+
+The flat crossing's existing route samples hit the six span-to-span joins
+on 100 cm stations at Y=2100, 2700, 3300, 3900, 4500 and 5100. The
+settled editor confirmed that all seven spans meet at those bounds and
+have their tops at Z=120. At each exact join, one of the two adjoining
+actors supplied the first hit, so that hit alone could not verify both
+edges.
+
+The validator now probes 2 cm south and north of each join in the same
+three lanes (X=-50, 0 and 50). Each of the 36 additional downward
+Visibility rays must first hit the proper span and satisfy the existing
+2 cm height tolerance. No actors are ignored. Host fixtures withheld
+support on either side of the first join and substituted a third actor
+at the right height near the final join. The old loop missed all three
+faults; the additional checks reject them. The original 579 support and
+1,104 clearance rays are unchanged.
+
+On December 17 all 103 selected host tests passed. The settled editor
+reported `EMBERMERE_MARSHWARD_DECK_SIDE_SUPPORT_SUCCESS` for all 36 hits
+and passed the existing route and 17-mesh/31-placement dressing suites.
+Both maps and protected files were unchanged, and the editor ended with
+no dirty packages outside PIE. These are discrete edge samples, not a
+continuous capsule sweep or a hands-on walk.
+
 ## Blocked Clearance Diagnostics
 
 A blocked route-clearance ray now reports the first blocking actor label,

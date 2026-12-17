@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway [crossing deck joins](Docs/MARSHWARD_REGRESSION.md#crossing-deck-join-support)
+  now check the intended span on both sides of each join. All 36 new
+  live probes, 103 selected host tests, and existing route and dressing
+  checks passed. No maps changed; hands-on bridge traversal remains open.
 - Causeway [ramp interior walkability](Docs/MARSHWARD_REGRESSION.md#ramp-interior-walkability)
   now checks all 36 sampled ramp hits with the configured pawn's native
   floor test. All 101 selected host tests and live route and dressing checks

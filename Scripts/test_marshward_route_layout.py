@@ -78,11 +78,14 @@ class RouteLayoutTests(unittest.TestCase):
     def validate_with_ramp_hits(self, wrong_ramp=None, height_error=0, wrong_join=None,
                                 prefer_ramp=False, clearance_trace=None,
                                 starts=(((0, 0, 100), 90),), reject_trace=False,
-                                wrong_origin_hit=None, unwalkable_ramp=None):
+                                wrong_origin_hit=None, unwalkable_ramp=None,
+                                deck_gap=None, wrong_deck_owner=None):
         ramp_labels = ('ArrivalRamp', 'ReturnRamp')
-        platform_labels = ('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')
+        platform_labels = ('ArrivalIsland', 'RuinIsland', 'EastReturn')
+        span_labels = tuple(f'Span{i:02d}' for i in range(1, 8))
+        join_owners = ('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')
         actors = {label: SimpleNamespace(get_actor_label=lambda label=label: 'Marshward_' + label)
-                  for label in (*ramp_labels, *platform_labels, 'BasinCatch')}
+                  for label in (*ramp_labels, *platform_labels, *span_labels, 'BasinCatch')}
 
         class PlayerStart:
             def __init__(self, position, yaw):
@@ -128,7 +131,11 @@ class RouteLayoutTests(unittest.TestCase):
                 if join == wrong_join:
                     label = 'BasinCatch'
                 else:
-                    label = ramp_labels[join // 2] if prefer_ramp else platform_labels[join]
+                    label = ramp_labels[join // 2] if prefer_ramp else join_owners[join]
+            elif z == 120 and abs(x) <= 50 and 1500 < y < 5400:
+                if (x, y) == deck_gap:
+                    return None
+                label = 'BasinCatch' if (x, y) == wrong_deck_owner else span_labels[int((y - 1500) // 600)]
             else:
                 label = 'BasinCatch' if ramp is None or ramp == wrong_ramp else ramp_labels[ramp]
             actual_z = z + height_error if ramp == 0 else z
@@ -215,6 +222,15 @@ class RouteLayoutTests(unittest.TestCase):
         for ramp, label in enumerate(('ArrivalRamp', 'ReturnRamp')):
             with self.subTest(ramp=label), self.assertRaisesRegex(AssertionError, 'Unwalkable ramp support.*' + label):
                 self.validate_with_ramp_hits(unwalkable_ramp=ramp)
+
+    def test_recessed_deck_edge_is_checked_on_both_sides_of_join(self):
+        for y in (2098, 2102):
+            with self.subTest(y=y), self.assertRaisesRegex(AssertionError, 'Missing deck support.*2100'):
+                self.validate_with_ramp_hits(deck_gap=(0, y))
+
+    def test_correct_height_from_wrong_deck_owner_is_rejected_near_join(self):
+        with self.assertRaisesRegex(AssertionError, 'Deck support owner.*5100.*Marshward_Span07.*Marshward_BasinCatch'):
+            self.validate_with_ramp_hits(wrong_deck_owner=(50, 5102))
 
     def test_blocked_clearance_reports_actor_leg_lane_height_and_impact(self):
         for actor_label in ('Marshward_TestBlocker', None):

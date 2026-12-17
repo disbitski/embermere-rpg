@@ -7,6 +7,40 @@ from pathlib import Path
 import unreal
 
 
+LANE_OFFSETS = (-50, 0, 50)
+
+
+def validate_deck_joins(layout, labels, actors, trace):
+    spans = {label: (pos, yaw) for label, kind, pos, yaw in layout['kit'] if kind == 'Span'}
+    ordered = [f'Span{i:02d}' for i in range(1, 8)]
+    assert spans.keys() == set(ordered), 'Expected seven authored crossing spans'
+    for label in ordered:
+        assert labels.count('Marshward_' + label) == 1, 'Expected one crossing actor: ' + label
+
+    checked = 0
+    for south, north in zip(ordered, ordered[1:]):
+        (x, y, z), south_yaw = spans[south]
+        north_pos, north_yaw = spans[north]
+        assert tuple(north_pos) == (x, y + 600, z) and south_yaw == north_yaw == 90, (south, north)
+        seam_y = y + 300
+        # The exact seam can hit either box; just inside each side it must hit that span.
+        for lane in LANE_OFFSETS:
+            for side, span in ((-2, south), (2, north)):
+                px, py = x + lane, seam_y + side
+                hit = trace((px, py, z + 300), (px, py, z - 20))
+                sample = f'join Y={seam_y}, sample {(px, py, z)}'
+                assert hit, f'Missing deck support at {sample}'
+                data = hit.to_dict()
+                height = data['impact_point'].z
+                assert abs(height - z) < 2, f'Unexpected deck height at {sample}: {height}'
+                expected = 'Marshward_' + span
+                owner = data['hit_actor']
+                actual = owner.get_actor_label() if owner else None
+                assert owner == actors[expected], f'Deck support owner at {sample}: expected {expected}, got {actual}'
+                checked += 1
+    return checked
+
+
 def configured_movement(world):
     mode_class = world.get_world_settings().get_editor_property('default_game_mode')
     if not mode_class:
@@ -69,7 +103,7 @@ def main():
         dx,dy = end[0]-start[0], end[1]-start[1]
         horizontal = math.hypot(dx,dy)
         normal = (-dy/horizontal, dx/horizontal)
-        for offset in [-50,0,50]:
+        for offset in LANE_OFFSETS:
             previous = None
             for index in range(count+1):
                 t = index/count
@@ -127,6 +161,7 @@ def main():
     assert len(ramp_normal_zs) == 36, f'Expected 36 walkable ramp interiors, got {len(ramp_normal_zs)}'
     assert join_supports == 24, f'Expected 24 ramp join supports, got {join_supports}'
     assert origin_supports == 6, f'Expected 6 arrival origin supports, got {origin_supports}'
+    deck_supports = validate_deck_joins(layout, labels, actors, trace)
     control = trace((-1000,650,200),(-500,650,200))
     assert control and control.to_dict()['hit_actor'].get_actor_label() == 'Marshward_ArrivalMarker'
     dressing = json.loads(Path('/Users/wizard/Documents/Unreal Game/ArtSource/Blender/Environment/MarshwardMarsh/placements.json').read_text())
@@ -270,6 +305,7 @@ def main():
     unreal.log('EMBERMERE_MARSHWARD_RAMP_JOIN_OWNERS_SUCCESS: 24 endpoint first hits at 12 positions on their ramp or adjoining surface')
     unreal.log('EMBERMERE_MARSHWARD_ROUTE_START_SUCCESS: one PlayerStart at the arrival origin plus 100 cm, facing the first route leg')
     unreal.log('EMBERMERE_MARSHWARD_ORIGIN_SUPPORT_OWNER_SUCCESS: 6 endpoint first hits at 5 positions on the saved arrival island')
+    unreal.log(f'EMBERMERE_MARSHWARD_DECK_SIDE_SUPPORT_SUCCESS: {deck_supports} first hits, three lanes on both sides of six span joins')
     unreal.log('EMBERMERE_MARSHWARD_TRACES_SUCCESS: {} support rays, {} clearance rays, positive marker control'.format(supports,clearance))
 
 
