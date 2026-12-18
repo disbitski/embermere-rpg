@@ -79,13 +79,25 @@ class RouteLayoutTests(unittest.TestCase):
                                 prefer_ramp=False, clearance_trace=None,
                                 starts=(((0, 0, 100), 90),), reject_trace=False,
                                 wrong_origin_hit=None, unwalkable_ramp=None,
-                                deck_gap=None, wrong_deck_owner=None):
+                                deck_gap=None, wrong_deck_owner=None,
+                                floor_response_fault=None, pawn_response='block',
+                                pawn_query=True):
         ramp_labels = ('ArrivalRamp', 'ReturnRamp')
-        platform_labels = ('ArrivalIsland', 'RuinIsland', 'EastReturn')
+        platform_labels = ('ArrivalIsland', 'RuinIsland', 'EastReturn', 'SouthReturn')
         span_labels = tuple(f'Span{i:02d}' for i in range(1, 8))
         join_owners = ('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')
-        actors = {label: SimpleNamespace(get_actor_label=lambda label=label: 'Marshward_' + label)
-                  for label in (*ramp_labels, *platform_labels, *span_labels, 'BasinCatch')}
+        def collision_component(label):
+            return SimpleNamespace(
+                is_query_collision_enabled=lambda: True,
+                get_collision_object_type=lambda: 'static',
+                get_collision_response_to_channel=lambda channel: (
+                    'ignore' if channel == 'pawn' and label == floor_response_fault else 'block'
+                ),
+            )
+        actors = {label: SimpleNamespace(
+            get_actor_label=lambda label=label: 'Marshward_' + label,
+            get_component_by_class=lambda _, label=label: collision_component(label),
+        ) for label in (*ramp_labels, *platform_labels, *span_labels, 'BasinCatch')}
 
         class PlayerStart:
             def __init__(self, position, yaw):
@@ -151,9 +163,16 @@ class RouteLayoutTests(unittest.TestCase):
         editor, actor_subsystem = object(), object()
         mode_class, pawn_class = object(), object()
         movement = SimpleNamespace(is_walkable=lambda hit: hit.walkable, get_walkable_floor_z=lambda: 0.71)
+        capsule = SimpleNamespace(
+            is_query_collision_enabled=lambda: pawn_query,
+            get_collision_object_type=lambda: 'pawn',
+            get_collision_response_to_channel=lambda channel: pawn_response if channel == 'static' else 'block',
+        )
         defaults = {
             mode_class: SimpleNamespace(get_editor_property={'default_pawn_class': pawn_class}.__getitem__),
-            pawn_class: SimpleNamespace(get_editor_property={'character_movement': movement}.__getitem__),
+            pawn_class: SimpleNamespace(get_editor_property={
+                'character_movement': movement, 'capsule_component': capsule,
+            }.__getitem__),
         }
         settings = SimpleNamespace(get_editor_property={'default_game_mode': mode_class}.__getitem__)
         world = SimpleNamespace(
@@ -168,6 +187,9 @@ class RouteLayoutTests(unittest.TestCase):
         unreal = SimpleNamespace(
             UnrealEditorSubsystem=editor, EditorActorSubsystem=actor_subsystem,
             PlayerStart=PlayerStart,
+            StaticMeshComponent=object(),
+            CollisionChannel=SimpleNamespace(ECC_PAWN='pawn'),
+            CollisionResponseType=SimpleNamespace(ECR_BLOCK='block'),
             get_editor_subsystem=subsystems.__getitem__, log=Mock(),
             get_default_object=defaults.__getitem__,
             SystemLibrary=SimpleNamespace(line_trace_single=trace), Vector=lambda *xyz: xyz,
@@ -231,6 +253,19 @@ class RouteLayoutTests(unittest.TestCase):
     def test_correct_height_from_wrong_deck_owner_is_rejected_near_join(self):
         with self.assertRaisesRegex(AssertionError, 'Deck support owner.*5100.*Marshward_Span07.*Marshward_BasinCatch'):
             self.validate_with_ramp_hits(wrong_deck_owner=(50, 5102))
+
+    def test_visible_floor_must_block_configured_pawn(self):
+        with self.assertRaisesRegex(AssertionError, 'Marshward_Span04.*does not block pawn'):
+            self.validate_with_ramp_hits(floor_response_fault='Span04')
+
+    def test_configured_pawn_must_block_floor_object_type(self):
+        for response in ('ignore', 'overlap'):
+            with self.subTest(response=response), self.assertRaisesRegex(AssertionError, 'Pawn capsule does not block'):
+                self.validate_with_ramp_hits(pawn_response=response)
+
+    def test_configured_pawn_must_have_query_collision(self):
+        with self.assertRaisesRegex(AssertionError, 'Pawn capsule.*query collision'):
+            self.validate_with_ramp_hits(pawn_query=False)
 
     def test_blocked_clearance_reports_actor_leg_lane_height_and_impact(self):
         for actor_label in ('Marshward_TestBlocker', None):

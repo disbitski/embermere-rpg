@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Causeway [pawn support responses](Docs/MARSHWARD_REGRESSION.md#pawn-support-collision-responses)
+  now require mutual blocking between the pawn capsule and each of the
+  13 walking supports. All 106 selected host tests and live route and
+  dressing checks passed. No content changed; hands-on traversal remains open.
 - Causeway [crossing deck joins](Docs/MARSHWARD_REGRESSION.md#crossing-deck-join-support)
   now check the intended span on both sides of each join. All 36 new
   live probes, 103 selected host tests, and existing route and dressing

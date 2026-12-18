@@ -186,6 +186,31 @@ Both maps and protected files were unchanged, and the editor ended with
 no dirty packages outside PIE. These are discrete edge samples, not a
 continuous capsule sweep or a hands-on walk.
 
+## Pawn Support Collision Responses
+
+Visibility hits and saved profile names alone do not establish that the
+loaded floor and the configured character capsule block one another.
+The live route preflight now checks the four walking platforms, two
+ramps and seven deck spans (13 roles). It resolves the configured pawn
+class, requires query collision on the capsule and each support, and
+requires a Block response in both directions using their object channels.
+No pawn is spawned, and no collision response or profile is modified.
+
+On December 18, the native configured capsule was Pawn with
+QueryAndPhysics enabled; each walking support was WorldStatic, with
+query collision and a blocking response to Pawn. The capsule blocked
+WorldStatic. Host fixtures demonstrated that the earlier route could pass
+its geometry probes even if a visible span ignored Pawn, the capsule
+ignored or overlapped WorldStatic, or the capsule had no query collision.
+All 106 selected host tests passed with the new preflight.
+
+The settled editor reported `EMBERMERE_MARSHWARD_PAWN_SUPPORT_RESPONSE_SUCCESS`
+for all 13 roles, along with 579 support rays, 1,104 clearance rays, all
+existing controls, and the 17-mesh/31-placement dressing check. Both maps
+and protected files remained unchanged, and the editor ended clean outside
+PIE. These are component settings and discrete trace results, not a
+moving capsule sweep or a physical traversal.
+
 ## Blocked Clearance Diagnostics
 
 A blocked route-clearance ray now reports the first blocking actor label,

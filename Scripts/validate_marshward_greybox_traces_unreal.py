@@ -8,11 +8,12 @@ import unreal
 
 
 LANE_OFFSETS = (-50, 0, 50)
+SPAN_LABELS = tuple(f'Span{i:02d}' for i in range(1, 8))
 
 
 def validate_deck_joins(layout, labels, actors, trace):
     spans = {label: (pos, yaw) for label, kind, pos, yaw in layout['kit'] if kind == 'Span'}
-    ordered = [f'Span{i:02d}' for i in range(1, 8)]
+    ordered = SPAN_LABELS
     assert spans.keys() == set(ordered), 'Expected seven authored crossing spans'
     for label in ordered:
         assert labels.count('Marshward_' + label) == 1, 'Expected one crossing actor: ' + label
@@ -41,7 +42,7 @@ def validate_deck_joins(layout, labels, actors, trace):
     return checked
 
 
-def configured_movement(world):
+def configured_pawn(world):
     mode_class = world.get_world_settings().get_editor_property('default_game_mode')
     if not mode_class:
         settings = unreal.get_default_object(unreal.GameMapsSettings)
@@ -50,9 +51,27 @@ def configured_movement(world):
     assert mode_class, 'No configured game mode for ramp walkability'
     pawn_class = unreal.get_default_object(mode_class).get_editor_property('default_pawn_class')
     assert pawn_class, 'No configured pawn for ramp walkability'
-    movement = unreal.get_default_object(pawn_class).get_editor_property('character_movement')
-    assert movement, 'Configured pawn has no character movement component'
-    return movement
+    return unreal.get_default_object(pawn_class)
+
+
+def require_pawn_support(pawn, labels, actors):
+    capsule = pawn.get_editor_property('capsule_component')
+    assert capsule and capsule.is_query_collision_enabled(), 'Pawn capsule must have query collision enabled'
+    channel = capsule.get_collision_object_type()
+    assert channel == unreal.CollisionChannel.ECC_PAWN, 'Expected the configured pawn capsule object channel'
+    block = unreal.CollisionResponseType.ECR_BLOCK
+    roles = ('ArrivalIsland', 'ArrivalRamp', *SPAN_LABELS,
+             'RuinIsland', 'ReturnRamp', 'EastReturn', 'SouthReturn')
+    for role in roles:
+        label = 'Marshward_' + role
+        assert labels.count(label) == 1, 'Expected one walking support actor: ' + label
+        floor = actors[label].get_component_by_class(unreal.StaticMeshComponent)
+        assert floor and floor.is_query_collision_enabled(), f'{label} must have query collision enabled'
+        assert floor.get_collision_response_to_channel(channel) == block, f'{label} does not block pawn'
+        assert capsule.get_collision_response_to_channel(floor.get_collision_object_type()) == block, (
+            f'Pawn capsule does not block {label}'
+        )
+    return len(roles)
 
 
 def main():
@@ -88,7 +107,10 @@ def main():
     }
     for label in sorted({label for pair in join_labels.values() for label in pair}):
         assert labels.count(label) == 1, 'Expected one ramp or adjoining actor: ' + label
-    movement = configured_movement(world)
+    pawn = configured_pawn(world)
+    movement = pawn.get_editor_property('character_movement')
+    assert movement, 'Configured pawn has no character movement component'
+    pawn_supports = require_pawn_support(pawn, labels, actors)
 
     def trace(a,b,ignore=()):
         return unreal.SystemLibrary.line_trace_single(world, unreal.Vector(*a), unreal.Vector(*b),
@@ -306,6 +328,7 @@ def main():
     unreal.log('EMBERMERE_MARSHWARD_ROUTE_START_SUCCESS: one PlayerStart at the arrival origin plus 100 cm, facing the first route leg')
     unreal.log('EMBERMERE_MARSHWARD_ORIGIN_SUPPORT_OWNER_SUCCESS: 6 endpoint first hits at 5 positions on the saved arrival island')
     unreal.log(f'EMBERMERE_MARSHWARD_DECK_SIDE_SUPPORT_SUCCESS: {deck_supports} first hits, three lanes on both sides of six span joins')
+    unreal.log(f'EMBERMERE_MARSHWARD_PAWN_SUPPORT_RESPONSE_SUCCESS: {pawn_supports} walking roles mutually block the configured pawn capsule')
     unreal.log('EMBERMERE_MARSHWARD_TRACES_SUCCESS: {} support rays, {} clearance rays, positive marker control'.format(supports,clearance))
 
 
