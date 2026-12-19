@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,10 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [Fenwatch well approach review](FENWATCH_WELL_APPROACH.md) recorded
+three normal-height stills and passing ground, interaction and well
+collision controls. No asset or service changed; gameplay marker and
+moving-camera readability remain hands-on checks.
 The [Causeway pawn support preflight](MARSHWARD_REGRESSION.md#pawn-support-collision-responses)
 now verifies mutual blocking between the configured capsule and all 13
 walking support roles. All 106 selected host tests and live route and

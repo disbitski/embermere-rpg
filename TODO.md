@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch [well approach review](Docs/FENWATCH_WELL_APPROACH.md)
+  found recognizable well art from the west staging point and confirmed
+  the in-range stance. All focused ground, interaction and well controls
+  passed. No maps changed; live marker and moving-camera checks remain open.
 - Causeway [pawn support responses](Docs/MARSHWARD_REGRESSION.md#pawn-support-collision-responses)
   now require mutual blocking between the pawn capsule and each of the
   13 walking supports. All 106 selected host tests and live route and

@@ -786,6 +786,11 @@ camera handling; keep step 34's normal PIE check for those behaviors.
 
 ## Fenwatch Communal-Well Rest Loop
 
+The [well approach review](FENWATCH_WELL_APPROACH.md) records the west
+staging view, vendor bypass and the in-range stance, with ground and
+sightline checks. Use those positions to compare first-visit visual
+readability; the editor evidence does not accept the physical rest loop.
+
 1. Start clean PIE, confirm a legal character, hide Inventory with `I`, and
    approach the south-commons well from a protected village route.
 2. Take real damage and spend mana. Press `F` within `300` cm and confirm the
