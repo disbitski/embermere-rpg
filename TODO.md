@@ -6,6 +6,10 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch [well shaft depth study](Docs/FENWATCH_WELL_SHAFT_STUDY.md)
+  compares a dark visual bottom with the green ground in an independent
+  Blender scene. The 144-triangle study reopened and verified; no existing
+  source, map or service changed. Adoption needs separate review.
 - Fenwatch [well approach review](Docs/FENWATCH_WELL_APPROACH.md)
   found recognizable well art from the west staging point and confirmed
   the in-range stance. All focused ground, interaction and well controls

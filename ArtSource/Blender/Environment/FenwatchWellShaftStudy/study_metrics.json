@@ -1,0 +1,31 @@
+{
+  "dimensions_cm": [
+    136.0,
+    136.0,
+    1.5
+  ],
+  "triangles": 144,
+  "non_manifold_edges": 0,
+  "uv_channels": 1,
+  "origin_cm": [
+    0.0,
+    0.0,
+    0.0
+  ],
+  "local_z_cm": [
+    0.5,
+    2.0
+  ],
+  "maximum_radius_cm": 68.0,
+  "authored_collision_shapes": 0,
+  "status": "independent study; no FBX export or Unreal placement",
+  "donor_triangles": 6760,
+  "donor_collision_boxes": 6,
+  "donor_geometry_and_material_slots_unchanged": true,
+  "preview_camera_cm": [
+    162.6345672607422,
+    162.6345672607422,
+    185.0
+  ],
+  "preview_pitch_degrees": -20
+}

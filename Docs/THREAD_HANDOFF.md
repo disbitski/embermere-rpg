@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-19
+Last updated: 2026-12-20
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,10 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [well shaft depth study](FENWATCH_WELL_SHAFT_STUDY.md) is an independent
+Blender source and matched preview pair with a 144-triangle visual insert.
+The isolated build and saved-source recheck passed. No accepted source,
+Unreal package, map or service changed; integration is not authorized.
 The [Fenwatch well approach review](FENWATCH_WELL_APPROACH.md) recorded
 three normal-height stills and passing ground, interaction and well
 collision controls. No asset or service changed; gameplay marker and

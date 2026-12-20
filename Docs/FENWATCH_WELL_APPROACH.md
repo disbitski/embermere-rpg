@@ -40,3 +40,7 @@ clearance. In a normal voluntary rest playtest, approach from the west
 and note where the marker becomes legible, whether the well looks usable,
 and whether the roof or nearby shelter interferes with the camera. Keep
 the existing rest and presentation acceptance separate.
+
+The [independent shaft depth study](FENWATCH_WELL_SHAFT_STUDY.md) compares
+a low matte insert against green ground in Blender. It has not been
+exported or adopted into Fenwatch.
