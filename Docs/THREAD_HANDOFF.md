@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,12 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [Still Waters route check](FENWATCH_STILL_WATERS_ROUTE.md) protects the
+direct sampled connection from the board stance to the west well stance.
+All 109 selected host tests and 39 live support/six clearance rays passed
+alongside the existing five-owner interaction checks. Two static approach views
+distinguish the dummy's partial screening from a blocked walking line.
+No map or service changed; uncoached quest wayfinding remains open.
 The [well shaft depth study](FENWATCH_WELL_SHAFT_STUDY.md) is an independent
 Blender source and matched preview pair with a 144-triangle visual insert.
 The isolated build and saved-source recheck passed. No accepted source,

@@ -6,6 +6,12 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch [Still Waters route](Docs/FENWATCH_STILL_WATERS_ROUTE.md)
+  now checks the connection between the existing board and well stances:
+  39 exact terrain supports and six clearance rays. All 109 selected host
+  tests and the full focused interaction approach suite passed. The dummy screens
+  part of the approach view but the sampled walking line is clear. No map
+  or gameplay changed; uncoached wayfinding remains open.
 - Fenwatch [well shaft depth study](Docs/FENWATCH_WELL_SHAFT_STUDY.md)
   compares a dark visual bottom with the green ground in an independent
   Blender scene. The 144-triangle study reopened and verified; no existing

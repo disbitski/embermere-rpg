@@ -42,6 +42,7 @@ OWNERS = (
         (-1180.0, -1600.0),
     ),
 )
+BOARD_LABEL = "Embermere_FenwatchNoticeBoard_StillWatersService_01"
 WELL_LABEL = "Embermere_FenwatchCommunalWell_RestService_01"
 
 
@@ -116,6 +117,40 @@ def require_interaction_sightline(world, description, stance, owner_location):
         ))
 
 
+def require_still_waters_connection(world):
+    stances = {name: stance for name, _, _, stance in OWNERS}
+    start, end = stances[BOARD_LABEL], stances[WELL_LABEL]
+    description = "Still Waters board-to-well connection"
+    require_width_clear(world, description, start, end)
+
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    length = math.hypot(dx, dy)
+    normal_x, normal_y = -dy / length, dx / length
+    steps = math.ceil(length / 100.0)
+    supports = 0
+    for offset in (-PLAYER_HALF_WIDTH, 0.0, PLAYER_HALF_WIDTH):
+        for index in range(steps + 1):
+            fraction = index / steps
+            x = start[0] + dx * fraction + normal_x * offset
+            y = start[1] + dy * fraction + normal_y * offset
+            hit = trace(world, (x, y, 250.0), (x, y, -40.0))
+            owner = label(hit_actor(hit))
+            if owner != "Zone_Ground_Embermere_Glen":
+                fail("{} offset {} at ({:.1f}, {:.1f}) hit {} rather than zone ground".format(
+                    description, offset, x, y, owner
+                ))
+            impact = hit.to_dict().get("impact_point")
+            if impact is None or abs(impact.z) >= 2.0:
+                fail("{} offset {} at ({:.1f}, {:.1f}) has invalid ground height {}".format(
+                    description, offset, x, y, impact
+                ))
+            supports += 1
+
+    unreal.log(
+        "EMBERMERE_STILL_WATERS_CONNECTION_SUCCESS: {} terrain supports, six player-width rays".format(supports)
+    )
+
+
 def main():
     world = unreal.EditorLevelLibrary.get_editor_world()
     expected_world = LEVEL_PATH + "." + LEVEL_PATH.rsplit("/", 1)[-1]
@@ -175,6 +210,8 @@ def main():
     fence = trace(world, (1200.0, 310.0, 125.0), (1800.0, 310.0, 125.0))
     if label(hit_actor(fence)) != "Embermere_BoundaryFence_GateSouth_01":
         fail("positive fence control missed: {}".format(label(hit_actor(fence))))
+
+    require_still_waters_connection(world)
 
     unreal.log(
         "EMBERMERE_FENWATCH_INTERACTION_APPROACHES_SUCCESS: five exact F owners, "

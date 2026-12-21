@@ -1024,6 +1024,14 @@ The full ownership and rollback contract is in
 
 ## Version 3 Multi-Quest And Still Waters
 
+The [board-to-well route review](FENWATCH_STILL_WATERS_ROUTE.md) adds a
+sampled connection guard to the existing initialized interaction approach
+suite. In a voluntary first-visit playtest, accept Still Waters normally
+and find the well without coaching. Note whether the practice dummy
+obscures the landmark, whether the camera clears the commons gap, and
+where the rest marker becomes legible. Static route probes do not establish
+these player-facing results.
+
 1. Build with `-NoHotReloadFromIDE`, restart Unreal, force automation
    rediscovery, and confirm exactly `95` Embermere tests are available.
 2. Run `Embermere.Quests.MultiQuestRuntime` and verify two valid quests coexist,
