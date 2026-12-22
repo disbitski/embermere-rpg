@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,12 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [Mara arrival guard](FENWATCH_MARA_ARRIVAL.md) checks the real saved
+start, a clear sampled connection to her existing stance and the greeting
+range before F. All 114 selected host tests and the focused live approach
+suite passed, including 12 new ground, six clearance and two greeting
+sightline probes. No map or gameplay change; first-visit recognition and
+actual greeting appearance remain hands-on checks.
 The [Still Waters route check](FENWATCH_STILL_WATERS_ROUTE.md) protects the
 direct sampled connection from the board stance to the west well stance.
 All 109 selected host tests and 39 live support/six clearance rays passed

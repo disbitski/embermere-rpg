@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch [Mara arrival](Docs/FENWATCH_MARA_ARRIVAL.md) now guards the
+  actual saved start, path to her existing stance, and greeting-only range
+  window before F. All 114 selected host tests and 12 live ground, six
+  clearance and two greeting sightline checks passed with the previous
+  interaction controls. No content changed; physical recognition is open.
 - Fenwatch [Still Waters route](Docs/FENWATCH_STILL_WATERS_ROUTE.md)
   now checks the connection between the existing board and well stances:
   39 exact terrain supports and six clearance rays. All 109 selected host

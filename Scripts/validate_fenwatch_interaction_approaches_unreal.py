@@ -44,6 +44,10 @@ OWNERS = (
 )
 BOARD_LABEL = "Embermere_FenwatchNoticeBoard_StillWatersService_01"
 WELL_LABEL = "Embermere_FenwatchCommunalWell_RestService_01"
+MARA_LABEL = "Quest_Giver_Mara_Fenwatch"
+MARA_PRESENTATION_LABEL = "Embermere_FenwatchKeeper_Mara_Presentation_01"
+PLAYER_START_LABEL = "PlayerStart_Embermere_Village"
+PLAYER_START_LOCATION = (-2400.0, -1200.0, 95.0)
 
 
 def fail(message):
@@ -117,10 +121,7 @@ def require_interaction_sightline(world, description, stance, owner_location):
         ))
 
 
-def require_still_waters_connection(world):
-    stances = {name: stance for name, _, _, stance in OWNERS}
-    start, end = stances[BOARD_LABEL], stances[WELL_LABEL]
-    description = "Still Waters board-to-well connection"
+def require_grounded_connection(world, description, start, end):
     require_width_clear(world, description, start, end)
 
     dx, dy = end[0] - start[0], end[1] - start[1]
@@ -145,9 +146,73 @@ def require_still_waters_connection(world):
                     description, offset, x, y, impact
                 ))
             supports += 1
+    return supports
+
+
+def require_still_waters_connection(world):
+    stances = {name: stance for name, _, _, stance in OWNERS}
+    supports = require_grounded_connection(
+        world, "Still Waters board-to-well connection", stances[BOARD_LABEL], stances[WELL_LABEL]
+    )
 
     unreal.log(
         "EMBERMERE_STILL_WATERS_CONNECTION_SUCCESS: {} terrain supports, six player-width rays".format(supports)
+    )
+
+
+def require_mara_arrival(world, actors, interactables, global_radius):
+    starts = [actor for actor in actors if isinstance(actor, unreal.PlayerStart)]
+    if len(starts) != 1 or label(starts[0]) != PLAYER_START_LABEL:
+        fail("expected one village PlayerStart, found {}".format([label(a) for a in starts]))
+    start_location = xyz(starts[0].get_actor_location())
+    if any(abs(a - b) > 0.1 for a, b in zip(start_location, PLAYER_START_LOCATION)):
+        fail("village PlayerStart moved to {}".format(start_location))
+
+    mara = xyz(interactables[MARA_LABEL].get_actor_location())
+    bearing = math.degrees(math.atan2(mara[1] - start_location[1], mara[0] - start_location[0]))
+    rotation = starts[0].get_actor_rotation()
+    yaw_delta = (rotation.yaw - bearing + 180.0) % 360.0 - 180.0
+    if abs(yaw_delta) >= 45.0 or abs(rotation.pitch) > 0.1 or abs(rotation.roll) > 0.1:
+        fail("village PlayerStart no longer faces Mara within the forward 90-degree cone")
+
+    presentations = [actor for actor in actors if label(actor) == MARA_PRESENTATION_LABEL]
+    if len(presentations) != 1:
+        fail("expected one Mara greeting presentation, found {}".format(len(presentations)))
+    presentation = presentations[0]
+    greeting_origin = xyz(presentation.get_actor_location())
+    greeting_radius = float(presentation.get_editor_property("context_greeting_radius"))
+    widget = presentation.get_editor_property("context_greeting_widget")
+    if not presentation.get_editor_property("enable_context_greeting") or not widget:
+        fail("Mara greeting presentation is disabled or missing")
+    greeting_anchor = xyz(widget.get_world_location())
+
+    start = start_location[:2]
+    stance = next(stance for name, _, _, stance in OWNERS if name == MARA_LABEL)
+    middle = tuple((a + b) / 2.0 for a, b in zip(start, stance))
+    supports = require_grounded_connection(world, "PlayerStart-to-Mara connection", start, stance)
+    for name, point, greeting_expected, f_expected in (
+        ("start", start, False, False),
+        ("midpoint", middle, True, False),
+        ("stance", stance, True, True),
+    ):
+        center = (*point, PLAYER_CENTER_Z)
+        greeting_in_range = math.dist(center, greeting_origin) <= greeting_radius
+        f_candidates = {
+            owner for owner, actor in interactables.items()
+            if math.dist(center, xyz(actor.get_actor_location())) <= global_radius
+        }
+        if greeting_in_range != greeting_expected or f_candidates != ({MARA_LABEL} if f_expected else set()):
+            fail("Mara arrival {} greeting/interaction range sequence drifted: greeting={}, F={}".format(
+                name, greeting_in_range, sorted(f_candidates)
+            ))
+        if name != "stance":
+            hit = trace(world, (*point, PLAYER_CENTER_Z + 90.0), greeting_anchor)
+            if hit:
+                fail("Mara arrival {} greeting sightline hit {}".format(name, label(hit_actor(hit))))
+
+    unreal.log(
+        "EMBERMERE_MARA_ARRIVAL_SUCCESS: {} terrain supports, six player-width rays, "
+        "two greeting sightlines and greeting-before-interaction range sequence".format(supports)
     )
 
 
@@ -212,6 +277,7 @@ def main():
         fail("positive fence control missed: {}".format(label(hit_actor(fence))))
 
     require_still_waters_connection(world)
+    require_mara_arrival(world, actors, interactables, global_radius)
 
     unreal.log(
         "EMBERMERE_FENWATCH_INTERACTION_APPROACHES_SUCCESS: five exact F owners, "

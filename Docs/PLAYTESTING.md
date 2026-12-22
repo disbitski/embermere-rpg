@@ -428,6 +428,13 @@ Mara is the quest giver actor named `Quest_Giver_Mara_Fenwatch`.
 
 From the village spawn, move mostly straight ahead and slightly right toward the center of the starter village. In world coordinates, the player starts around `(-2400, -1200)` and Mara is nearby at `(-2050, -850)`, in front of the open-sided Fenwatch shelter.
 
+The [Mara arrival review](FENWATCH_MARA_ARRIVAL.md) includes initialized
+checks from the actual saved start and a greeting-only midpoint before the
+existing F stance. In an uncoached first visit, check whether Mara is
+recognizable from the initial camera, her greeting appears before F range,
+and the camera and gold marker remain readable when approaching. The
+sampled range and collision checks do not establish those painted results.
+
 In Play In Editor, Mara's project-owned rigged keeper is a colocated art-only
 wrapper. The existing quest actor still owns the temporary gold `!`, name
 marker, interaction, dialogue, quest state, and rewards.
