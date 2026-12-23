@@ -124,6 +124,15 @@ visible map readable, but they do not repair the imported mesh package's
 dependency graph. Replace those meshes with project-owned art or a complete
 signed-in pack over time; do not edit or commit raw vendor content.
 
+## Village Rim Review 2026-12-23
+
+The [village ground rim study](FENWATCH_VILLAGE_RIM_STUDY.md) separates the
+legacy raised visual cylinder from its actual Z=0 walking support. The
+same world-position ground material paints the route on both surfaces.
+Three independent Blender previews compare the raised rim, a shallow
+taper and bare terrain. The existing rings and material are unchanged;
+review the bare control before deciding whether a replacement is needed.
+
 ## Route Clearance Follow-Up 2026-07-28
 
 Ground contact and route clearance are separate acceptance properties. Clean

@@ -1,0 +1,57 @@
+{
+  "RaisedRing_ComparisonOnly": {
+    "dimensions_cm": [
+      800.0,
+      800.0,
+      8.0
+    ],
+    "triangles": 128,
+    "uv_channels": 1,
+    "non_manifold_edges": 0,
+    "origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_z_cm": [
+      4.0,
+      12.0
+    ],
+    "radius_cm": 400.0,
+    "authored_collision_objects": 0
+  },
+  "ShallowRim_StudyOnly": {
+    "dimensions_cm": [
+      800.0,
+      800.0,
+      1.25
+    ],
+    "triangles": 192,
+    "uv_channels": 1,
+    "non_manifold_edges": 0,
+    "origin_cm": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "local_z_cm": [
+      0.25,
+      1.5
+    ],
+    "radius_cm": 400.0,
+    "authored_collision_objects": 0
+  },
+  "status": "comparison only; no FBX export or Unreal placement",
+  "preview_position_cm": [
+    -520.0,
+    -300.0,
+    185.0
+  ],
+  "preview_yaw": 30,
+  "preview_pitch": -12,
+  "horizontal_fov": 90,
+  "candidate_inner_radius_cm": 350,
+  "candidate_edge_top_cm": 0.5,
+  "candidate_inner_top_cm": 1.5,
+  "ground_z_cm": 0
+}

@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,13 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [village ground rim study](FENWATCH_VILLAGE_RIM_STUDY.md) identifies the
+visual-only original safe-area cylinder with Z=4..12 bounds over continuous
+solid terrain at Z=0. An isolated Blender comparison of raised, shallow
+and bare ground reopened and verified. Seven support/five edge rays and
+the existing live approach gates passed. The bare control preserves the
+preview path without a raised rim; any integration requires separate
+review. No accepted map, material or collision changed.
 The [Mara arrival guard](FENWATCH_MARA_ARRIVAL.md) checks the real saved
 start, a clear sampled connection to her existing stance and the greeting
 range before F. All 114 selected host tests and the focused live approach

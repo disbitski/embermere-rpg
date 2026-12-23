@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch [village ground rim study](Docs/FENWATCH_VILLAGE_RIM_STUDY.md)
+  identifies the elevated-looking safe-area cylinder as visual-only above
+  solid Z=0 terrain. The independent raised/shallow/bare Blender previews
+  and saved-source metrics passed, as did the existing live approaches.
+  Bare ground merits comparison first; no accepted content changed.
 - Fenwatch [Mara arrival](Docs/FENWATCH_MARA_ARRIVAL.md) now guards the
   actual saved start, path to her existing stance, and greeting-only range
   window before F. All 114 selected host tests and 12 live ground, six
