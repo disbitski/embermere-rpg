@@ -62,6 +62,86 @@ durable readability fallbacks.
 The rule is simple: combat decides what happened once; presentation may only
 show that fact briefly.
 
+## Prowler Target Circle Support
+
+At their saved homes, Marsh Prowlers trace the **solid ground**, not the top
+of the decorative combat pocket. The two surfaces are different. A clear
+Visibility ray through `NoCollision` art does not tell us where that art draws.
+The [village rim comparison](FENWATCH_VILLAGE_RIM_STUDY.md) records the
+matching visual-only treatment in the village; no replacement is installed.
+
+### Initialized Check
+
+Run `Scripts/validate_marsh_prowler_pull_lanes_unreal.py` on the settled
+Fenwatch editor map, outside PIE. The existing 16-suite entry point includes
+it. Require both `EMBERMERE_PROWLER_RING_SUPPORT_SUCCESS` and the original
+`EMBERMERE_MARSH_PROWLER_PULL_LANES_SUCCESS` after the positive fence and
+pillar controls.
+
+The live guard mirrors `AEmbermereEnemyCharacter::ResolveTargetRingHeightOffset`
+at each saved home. It does not select an enemy or move the hidden planes.
+It requires an upright unit-scale actor, surface tracing enabled, 48
+non-colliding segments, and a visual-only `Combat_Pocket_Ring`. Bounds
+include non-colliding geometry. The simple Visibility trace goes from the
+actor origin +64 cm to -640 cm, ignoring just that enemy. The first hit
+must be `Zone_Ground_Embermere_Glen` at Z=0 within 0.01 cm. No foliage
+retry or alternate support is allowed at the home center.
+
+For the saved flat planes, compare **both** height calculations with the top
+of the pocket's loaded bounds. Keep at least 4 cm of separation with a
+0.01 cm numerical tolerance. This preserves the current presentation margin;
+it is not a new gameplay height or a change to the native trace.
+
+| Readback at all three homes | World height or distance (cm) |
+| --- | ---: |
+| Pocket cylinder, Z bounds | 4 to 12 |
+| First zone-ground hit | 0.0001 |
+| Effective clearance above hit | 16 |
+| Predicted traced plane / gap over cylinder | 16.0001 / 4.0001 |
+| Predicted fallback: home Z=95 plus offset -79 / gap | 16 / 4 |
+
+The fallback calculation is checked without forcing a miss. Other native
+selection, lifecycle and practice-target rules remain independent; the
+practice target deliberately uses a fixed offset instead.
+
+### Perimeter Review
+
+The December 24 diagnostic sampled all 48 nominal segment centers at both
+pulse extremes, using the saved resolved radius 152.789 cm, pulse amount
+0.035, zero rotation speed and yaw 0. These downward Visibility rays ran
+from 1 cm above the predicted plane to Z=-40, ignoring only the owning
+enemy. They are additional observations, **not** the runtime center trace
+or an assertion that an entire arc is clear.
+
+| Home XY (cm) | First ground hits, minimum / maximum pulse | Inside nominal 750 cm pocket radius, minimum / maximum |
+| --- | --- | --- |
+| 01 (1900,300) | 48 / 48 | 48 / 48 |
+| 02 (1700,1100) | 47 / 47 | 48 / 48 |
+| 03 (2500,1300) | 48 / 48 | 35 / 35 |
+
+At 02, zero-based segment 13 (97.5 degrees) first hit `FabPass_Wild_Bush_01`
+near (1680.06,1251.48) and (1679.36,1256.78) at the two extremes. Both
+short rays started in the blocking volume; independent downward controls
+from Z=500 first hit the same bush at Z=325. This is a potential foliage
+readability issue, not proof of painted occlusion or a reason to hide or
+move the bush. At 03, 13 sampled centers extend past the nominal radius at
+each extreme. That radial classification is not a polygon or pixel test.
+
+The previous lane validator accepted host-injected missing, foreign and
+lower center support, a raised visual top, disabled tracing and insufficient
+fallback clearance. Seven new host tests now cover the segment endpoints,
+those faults, loaded-instance overrides and invalid visual/transform cases.
+All 121 selected host tests and all 16 initialized suites passed, with no
+Python errors during the accepted suite. No C++ build, package change,
+native rerun, forced selection, PIE or physical combat was involved.
+Both maps and protected user files were unchanged; the editor returned to
+clean Causeway outside PIE.
+
+In a voluntary normal-route playtest, check the cyan circle's far side by
+the bush at 02 and across the pocket edge at 03 through a full pulse. Check
+the first home as a comparison. Moving targets, depth/contrast and the
+actual player camera remain separate checks. The probes do not certify them.
+
 ## Rejected Ability Requests
 
 Preflight rejection is not a committed combat outcome and must not create a

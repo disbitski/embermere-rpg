@@ -787,7 +787,12 @@ In an initialized editor world on `L_Embermere_Prototype`, run
 suite protects each saved Prowler's home and 525 cm aggro radius, one local
 solo stance per enemy, underlying ground support, full player-width staging
 and pull sightlines at 95 and 155 cm, and a positive solid-collision control.
-Its success marker is `EMBERMERE_MARSH_PROWLER_PULL_LANES_SUCCESS`.
+Require `EMBERMERE_PROWLER_RING_SUPPORT_SUCCESS` and the existing
+`EMBERMERE_MARSH_PROWLER_PULL_LANES_SUCCESS`. The [target-circle check](COMBAT_FEEDBACK_CONTRACT.md#prowler-target-circle-support)
+compares all three saved homes' traced and fallback heights with the
+visual-only cylinder. In a normal voluntary encounter, look for a break in
+the cyan circle by the bush behind Prowler 02 and across the ground edge
+at 03. Note the camera angle and whether the break persists as it pulses.
 These traces do not prove live AI pursuit, retaliation, leash, or physical
 camera handling; keep step 34's normal PIE check for those behaviors.
 

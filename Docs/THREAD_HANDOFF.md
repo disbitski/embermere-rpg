@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,12 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [Prowler target-circle guard](COMBAT_FEEDBACK_CONTRACT.md#prowler-target-circle-support)
+now checks the loaded visual pocket top separately from all three ground
+first hits. The traced and fallback planes both clear the cylinder by 4 cm.
+All 121 selected host tests and 16 initialized suites passed. Prowler 02's
+bush-side sample and 03's crossing of the rim need hands-on visibility checks,
+not automatic art or combat changes. Neither world was modified.
 The [village ground rim study](FENWATCH_VILLAGE_RIM_STUDY.md) identifies the
 visual-only original safe-area cylinder with Z=4..12 bounds over continuous
 solid terrain at Z=0. An isolated Blender comparison of raised, shallow

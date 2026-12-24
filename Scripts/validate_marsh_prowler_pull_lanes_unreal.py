@@ -1,4 +1,4 @@
-"""Protect three single-Prowler pull stances in the initialized editor world."""
+"""Protect three single-Prowler pull stances and their saved target-plane support."""
 
 import math
 import sys
@@ -23,6 +23,10 @@ LANES = (
 COVERED_STANCE = (2300.0, 500.0)
 COVERED_ENEMY_LABEL = "Starter_Enemy_01"
 COVER_ACTOR_LABEL = "FabPass_Ruin_Agora_Pillar"
+POCKET_LABEL = "Combat_Pocket_Ring"
+GROUND_LABEL = "Zone_Ground_Embermere_Glen"
+RING_MIN_GAP_CM = 4.0
+HEIGHT_EPSILON_CM = 0.01
 
 
 def fail(message):
@@ -85,6 +89,54 @@ def require_supported_stance(world, enemy_label, stance):
         fail("{} stance has no clear terrain support: {}".format(
             enemy_label, label(trace_actor(hit))
         ))
+
+
+def require_target_ring_support(world, actors):
+    # The decorative cylinder renders above the traceable plane. A clear
+    # player lane or a default-object clearance cannot establish this gap.
+    pocket = actors.get(POCKET_LABEL)
+    component = pocket.get_component_by_class(unreal.StaticMeshComponent) if pocket else None
+    if not component or component.get_collision_enabled() != unreal.CollisionEnabled.NO_COLLISION:
+        fail("{} must remain a visual-only cylinder".format(POCKET_LABEL))
+    center, extent = pocket.get_actor_bounds(False)  # Include NoCollision geometry.
+    top = center.z + extent.z
+    if not math.isfinite(top) or extent.z <= 0:
+        fail("{} invalid visual bounds: {}, {}".format(POCKET_LABEL, center, extent))
+
+    for name in ENEMIES:
+        enemy = actors[name]
+        position = enemy.get_actor_location()
+        rotation = enemy.get_actor_rotation()
+        scale = enemy.get_actor_scale3d()
+        if not (abs(rotation.pitch) <= 0.01 and abs(rotation.roll) <= 0.01
+                and all(abs(v - 1.0) <= 0.001 for v in (scale.x, scale.y, scale.z))):
+            fail("{} target plane needs an upright, unit-scale home".format(name))
+        if not enemy.get_editor_property("trace_target_ring_surface"):
+            fail("{} disabled target-ring surface tracing".format(name))
+        if enemy.get_target_ring_segment_count() != 48 or not enemy.are_target_ring_segments_non_colliding():
+            fail("{} needs 48 non-colliding target segments".format(name))
+
+        # Mirror ResolveTargetRingHeightOffset: simple Visibility, self only.
+        hit = trace(world, (position.x, position.y, position.z + 64.0),
+                    (position.x, position.y, position.z - 640.0), [enemy])
+        if not hit or label(trace_actor(hit)) != GROUND_LABEL:
+            fail("{} target-ring support expected {}, hit {}".format(
+                name, GROUND_LABEL, label(trace_actor(hit))))
+        point = hit.to_dict().get("impact_point")
+        if not point or not math.isfinite(point.z) or abs(point.z) >= HEIGHT_EPSILON_CM:
+            fail("{} target-ring support must be at terrain Z=0, hit {}".format(name, point))
+
+        traced_z = point.z + enemy.get_effective_target_ring_surface_clearance()
+        fallback_z = position.z + enemy.get_editor_property("target_ring_height_offset")
+        for mode, plane_z in (("traced", traced_z), ("fallback", fallback_z)):
+            if not math.isfinite(plane_z) or plane_z - top < RING_MIN_GAP_CM - HEIGHT_EPSILON_CM:
+                fail("{} {} target-ring clearance below {} cm: plane Z={}, {} top Z={}".format(
+                    name, mode, RING_MIN_GAP_CM, plane_z, POCKET_LABEL, top))
+        unreal.log("{} target ring: ground={:.4f}, visual top={:.4f}, traced gap={:.4f}, "
+                   "fallback gap={:.4f} cm".format(name, point.z, top, traced_z - top, fallback_z - top))
+
+    unreal.log("EMBERMERE_PROWLER_RING_SUPPORT_SUCCESS: three terrain first hits, "
+               "three traced and three fallback planes clear the visual pocket by at least 4 cm")
 
 
 def main():
@@ -156,6 +208,7 @@ def main():
     if not fence or label(trace_actor(fence)) != "Embermere_BoundaryFence_GateSouth_01":
         fail("positive fence control missed: {}".format(label(trace_actor(fence))))
 
+    require_target_ring_support(world, actors)
     unreal.log("EMBERMERE_MARSH_PROWLER_PULL_LANES_SUCCESS: three solo stances with clear aggro sightlines, one grounded pillar-covered in-range stance, six player-width lanes at two heights, and a live collision control")
 
 

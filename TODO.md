@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch [Prowler target-circle support](Docs/COMBAT_FEEDBACK_CONTRACT.md#prowler-target-circle-support)
+  now checks all three saved homes against both solid ground and the
+  decorative cylinder. The predicted gap is 4 cm. All 121 selected host
+  tests and 16 initialized suites passed. Check foliage at 02 and the rim
+  at 03 during a voluntary playtest; no combat or content changed.
 - Fenwatch [village ground rim study](Docs/FENWATCH_VILLAGE_RIM_STUDY.md)
   identifies the elevated-looking safe-area cylinder as visual-only above
   solid Z=0 terrain. The independent raised/shallow/bare Blender previews
