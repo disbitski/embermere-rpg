@@ -7,6 +7,13 @@ characters while retaining Fab assets for broad coverage and specialist art.
 
 ## Decision
 
+### Fenwatch Understory Comparison
+
+The [split sedge study](FENWATCH_UNDERSTORY_STUDY.md) pairs an independent
+576-triangle plant with bare and trunk-gauge controls. The saved scene
+reopened and its two-view ray checks passed. This is a source comparison
+only; the vendor tree still owns its existing collision and placement.
+
 ### Source/Import Quality
 
 The [Causeway asset-quality audit](MARSHWARD_ASSET_QUALITY.md) reads declared

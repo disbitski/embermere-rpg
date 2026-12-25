@@ -6,6 +6,12 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Fenwatch [split sedge study](Docs/FENWATCH_UNDERSTORY_STUDY.md) compares
+  an original pair of low plants with a trunk gauge and bare ground near
+  Prowler 02. The saved Blender scene reopened with 192 clear sampled
+  candidate rays and a 27.824 cm ground-plane buffer. Focused live support
+  and lane checks passed; the blocking tree stays in place. No gameplay
+  visibility or replacement approval is implied.
 - Fenwatch [Prowler target-circle support](Docs/COMBAT_FEEDBACK_CONTRACT.md#prowler-target-circle-support)
   now checks all three saved homes against both solid ground and the
   decorative cylinder. The predicted gap is 4 cm. All 121 selected host

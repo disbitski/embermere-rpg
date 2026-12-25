@@ -1,0 +1,76 @@
+{
+  "mesh": "Fenwatch_SplitSedge_StudyOnly",
+  "triangles": 576,
+  "uv_channels": 1,
+  "non_manifold_edges": 0,
+  "grounded_stems": 6,
+  "authored_collision": 0,
+  "dimensions_cm": [
+    238.36,
+    85.54,
+    74.0
+  ],
+  "max_circle_corner_radius_cm": 161.236,
+  "conservative_plan_gap_cm": 27.824,
+  "blocked_center_indices_by_proxy_only": {
+    "Preview_TrunkGauge_stance_1.0": [
+      13
+    ],
+    "Preview_TrunkGauge_stance_1.035": [
+      13
+    ],
+    "Preview_TrunkGauge_reverse_1.0": [
+      13,
+      34
+    ],
+    "Preview_TrunkGauge_reverse_1.035": [
+      13,
+      34,
+      35
+    ],
+    "Sensitivity_8.5cm_stance_1.0": [],
+    "Sensitivity_8.5cm_stance_1.035": [
+      13
+    ],
+    "Sensitivity_8.5cm_reverse_1.0": [
+      13,
+      34
+    ],
+    "Sensitivity_8.5cm_reverse_1.035": [
+      13,
+      34,
+      35
+    ],
+    "Fenwatch_SplitSedge_StudyOnly_stance_1.0": [],
+    "Fenwatch_SplitSedge_StudyOnly_stance_1.035": [],
+    "Fenwatch_SplitSedge_StudyOnly_reverse_1.0": [],
+    "Fenwatch_SplitSedge_StudyOnly_reverse_1.035": []
+  },
+  "scope": "source only; gauge is not vendor geometry",
+  "views_local_cm_yaw_pitch": {
+    "stance": [
+      [
+        -455,
+        260,
+        185
+      ],
+      12,
+      -12
+    ],
+    "reverse": [
+      [
+        20,
+        -400,
+        185
+      ],
+      -90,
+      -10
+    ]
+  },
+  "ring_center_local_cm": [
+    20.0,
+    160.0,
+    16.0
+  ],
+  "horizontal_fov": 90
+}

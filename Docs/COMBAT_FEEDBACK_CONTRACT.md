@@ -142,6 +142,12 @@ the bush at 02 and across the pocket edge at 03 through a full pulse. Check
 the first home as a comparison. Moving targets, depth/contrast and the
 actual player camera remain separate checks. The probes do not certify them.
 
+The [open understory comparison](FENWATCH_UNDERSTORY_STUDY.md) distinguishes
+the registered tree's narrow collision from its visible branches at 02.
+The isolated source candidate clears the sampled circle in two comparison
+views. It is not a replacement for the existing blocking actor or a runtime
+visibility pass.
+
 ## Rejected Ability Requests
 
 Preflight rejection is not a committed combat outcome and must not create a

@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,12 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [split sedge study](FENWATCH_UNDERSTORY_STUDY.md) identifies the tall
+blocking tree behind Prowler 02, compares two camera angles and preserves
+an isolated original 576-triangle foliage alternative with a central gap.
+The reopened source passed 192 sampled center rays and the focused Unreal
+support/pull-lane checks passed. Do not replace the tree or infer gameplay
+visibility from this comparison. Both maps and protected files are unchanged.
 The [Prowler target-circle guard](COMBAT_FEEDBACK_CONTRACT.md#prowler-target-circle-support)
 now checks the loaded visual pocket top separately from all three ground
 first hits. The traced and fallback planes both clear the cylinder by 4 cm.
