@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,12 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+The [reed UV review](MARSHWARD_ASSET_QUALITY.md#reed-uv-interiors) found
+126 original and 56 tall islands, with zero collapsed triangles or positive
+interior overlaps. An independent rational clipping pass agreed. All 130
+selected host tests, eight loaded reed placements and the complete live
+Causeway route passed. This does not prove texture padding or imported
+per-corner UV parity. Both retained sources and installed meshes are unchanged.
 The [split sedge study](FENWATCH_UNDERSTORY_STUDY.md) identifies the tall
 blocking tree behind Prowler 02, compares two camera angles and preserves
 an isolated original 576-triangle foliage alternative with a central gap.

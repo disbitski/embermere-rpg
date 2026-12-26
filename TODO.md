@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- Marshward [reed UV review](Docs/MARSHWARD_ASSET_QUALITY.md#reed-uv-interiors)
+  found no collapsed faces or overlapping interiors across 880 triangles
+  in the two retained meshes. A separate Blender clipping check agreed.
+  All 130 selected host tests, eight loaded reed placements and full live
+  route checks passed. No repacking or asset changes; padding remains open.
 - Fenwatch [split sedge study](Docs/FENWATCH_UNDERSTORY_STUDY.md) compares
   an original pair of low plants with a trunk gauge and bare ground near
   Prowler 02. The saved Blender scene reopened with 192 clear sampled
