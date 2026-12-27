@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,16 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+
+The [southern marker comparison](MARSHWARD_MARKER_FRAMING.md) found
+the same landmarks in frame across 20 matched blockout/carved views.
+Neither version enters the straight south or diagonal approach samples.
+Imported triangle scanlines agreed with the isolated Blender silhouettes.
+All 138 selected host tests and the live route passed. No art change.
+Ask about turn recognition after the uncoached lap; projection cannot
+answer it. The [reed materials](MARSHWARD_ASSET_QUALITY.md#do-the-reeds-sample-a-texture)
+use only constant inputs, so no packing change is warranted.
+
 The [reed UV review](MARSHWARD_ASSET_QUALITY.md#reed-uv-interiors) found
 126 original and 56 tall islands, with zero collapsed triangles or positive
 interior overlaps. An independent rational clipping pass agreed. All 130

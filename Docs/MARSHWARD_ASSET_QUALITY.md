@@ -116,6 +116,16 @@ stretch, density, lightmap suitability, filtered mip bleed and readability
 from the moving player camera remain separate checks. No export, import,
 fresh package process, native automation, PIE or input test was performed.
 
+### Do the reeds sample a texture?
+
+No. On December 27 all eight loaded clumps used both
+`M_MarshwardReedGreen` and `M_MarshwardReedSeed`. Each effective material
+had exactly two expressions: a constant RGB feeding base color
+(`0.30, 0.43, 0.16` and `0.26, 0.13, 0.07`, respectively) and constant
+roughness 0.9. There is no sampled image to bleed between these islands
+in either graph. Leave the UVs alone. Revisit gutters against actual
+resolution and filtering if a texture or baked-lighting requirement appears.
+
 ## Imported Evidence
 
 `Scripts/audit_marshward_asset_quality_unreal.py` checks the clean, loaded

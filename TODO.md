@@ -6,6 +6,12 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- [Causeway turn framing](Docs/MARSHWARD_MARKER_FRAMING.md): neither
+  marker version enters the straight south or southwest corner samples.
+  Both put the arrival stone in frame looking west. Keep the carved kit.
+  All 138 selected host tests and live route controls passed. On the
+  first uncoached lap, note where the player decides to turn.
+
 - Marshward [reed UV review](Docs/MARSHWARD_ASSET_QUALITY.md#reed-uv-interiors)
   found no collapsed faces or overlapping interiors across 880 triangles
   in the two retained meshes. A separate Blender clipping check agreed.
