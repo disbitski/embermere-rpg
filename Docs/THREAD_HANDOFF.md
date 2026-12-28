@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,13 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+
+The [southern return check](MARSHWARD_REGRESSION.md#southern-return-floor-ownership)
+now verifies which platform supports the last two legs. Either intended
+floor can win on shared ground, but six extra probes require the correct
+side outside the 200 cm overlap. All 143 selected host tests, the live
+route, dressing and 20 camera sweeps passed. The overlapping tops share
+one material at Z=0. No layout edit or first-visit wayfinding claim.
 
 The [southern marker comparison](MARSHWARD_MARKER_FRAMING.md) found
 the same landmarks in frame across 20 matched blockout/carved views.

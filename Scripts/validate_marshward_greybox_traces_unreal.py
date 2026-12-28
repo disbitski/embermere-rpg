@@ -42,6 +42,52 @@ def validate_deck_joins(layout, labels, actors, trace):
     return checked
 
 
+def return_platforms(layout):
+    """Inclusive top footprints: either first hit is valid where flat blocks overlap."""
+    roles = {'EastReturn', 'SouthReturn', 'ArrivalIsland'}
+    floors = {}
+    for name, (x, y, z), (w, d, h), _ in layout['blocks']:
+        if name in roles:
+            label = 'Marshward_' + name
+            assert label not in floors and z + h/2 == 0, 'Invalid return floor: ' + name
+            floors[label] = (x-w/2, x+w/2, y-d/2, y+d/2)
+    assert len(floors) == len(roles), 'Expected three return floors'
+    return floors
+
+
+def return_owners(floors, x, y):
+    owners = tuple(label for label, (left, right, bottom, top) in floors.items()
+                   if left <= x <= right and bottom <= y <= top)
+    assert owners, f'No authored return floor at {(x, y)}'
+    return owners
+
+
+def require_owner(owner, actors, owners, check, point):
+    actual = owner.get_actor_label() if owner else None
+    assert any(owner == actors[label] for label in owners), (
+        f'{check} at {point}: expected {" or ".join(owners)}, got {actual}'
+    )
+
+
+def validate_return_edges(floors, center_x, actors, trace):
+    # The 100 cm grid hits both boundaries of the shared strip, not the
+    # exclusive ground immediately outside them. Never ignore either actor.
+    east = 'Marshward_EastReturn'
+    south = 'Marshward_SouthReturn'
+    low, high = floors[east][2], floors[south][3]
+    assert low < high, 'Expected overlapping return platforms'
+    for offset in LANE_OFFSETS:
+        x = center_x + offset
+        for y, label in ((low - 2, south), (high + 2, east)):
+            assert return_owners(floors, x, y) == (label,), f'Expected exclusive {label} at {(x, y)}'
+            hit = trace((x, y, 300), (x, y, -20))
+            assert hit, f'Missing return support at {(x, y)}'
+            data = hit.to_dict()
+            z = data['impact_point'].z
+            assert abs(z) < 2, f'Unexpected return height at {(x, y)}: {z}'
+            require_owner(data['hit_actor'], actors, (label,), 'Return support owner', (x, y, 0))
+
+
 def configured_pawn(world):
     mode_class = world.get_world_settings().get_editor_property('default_game_mode')
     if not mode_class:
@@ -111,6 +157,8 @@ def main():
     movement = pawn.get_editor_property('character_movement')
     assert movement, 'Configured pawn has no character movement component'
     pawn_supports = require_pawn_support(pawn, labels, actors)
+    floors = return_platforms(layout)
+    return_supports = 0
 
     def trace(a,b,ignore=()):
         return unreal.SystemLibrary.line_trace_single(world, unreal.Vector(*a), unreal.Vector(*b),
@@ -152,12 +200,13 @@ def main():
                 elif ramp_interior:
                     owners = (ramp_label,)
                     check = 'Ramp support owner'
+                # Last two legs: the ramp toe and arrival origin retain their stricter checks.
+                if leg >= len(route) - 3 and not owners:
+                    owners = return_owners(floors, x, y)
+                    check = 'Return support owner'
+                    return_supports += 1
                 if owners:
-                    owner = hit_data['hit_actor']
-                    actual_label = owner.get_actor_label() if owner else None
-                    assert any(owner == actors[label] for label in owners), (
-                        f'{check} at {(x, y, z)}: expected {" or ".join(owners)}, got {actual_label}'
-                    )
+                    require_owner(hit_data['hit_actor'], actors, owners, check, (x, y, z))
                 if ramp_interior:
                     normal_z = hit_data['impact_normal'].z
                     assert movement.is_walkable(hit), (
@@ -184,6 +233,8 @@ def main():
     assert join_supports == 24, f'Expected 24 ramp join supports, got {join_supports}'
     assert origin_supports == 6, f'Expected 6 arrival origin supports, got {origin_supports}'
     deck_supports = validate_deck_joins(layout, labels, actors, trace)
+    assert return_supports == 276, f'Expected 276 return owner checks, got {return_supports}'
+    validate_return_edges(floors, route[-2][0], actors, trace)
     control = trace((-1000,650,200),(-500,650,200))
     assert control and control.to_dict()['hit_actor'].get_actor_label() == 'Marshward_ArrivalMarker'
     dressing = json.loads(Path('/Users/wizard/Documents/Unreal Game/ArtSource/Blender/Environment/MarshwardMarsh/placements.json').read_text())
@@ -329,6 +380,7 @@ def main():
     unreal.log('EMBERMERE_MARSHWARD_ORIGIN_SUPPORT_OWNER_SUCCESS: 6 endpoint first hits at 5 positions on the saved arrival island')
     unreal.log(f'EMBERMERE_MARSHWARD_DECK_SIDE_SUPPORT_SUCCESS: {deck_supports} first hits, three lanes on both sides of six span joins')
     unreal.log(f'EMBERMERE_MARSHWARD_PAWN_SUPPORT_RESPONSE_SUCCESS: {pawn_supports} walking roles mutually block the configured pawn capsule')
+    unreal.log(f'EMBERMERE_MARSHWARD_RETURN_OWNER_SUCCESS: {return_supports} route owners, 6 exclusive-side supports, no ignored actors')
     unreal.log('EMBERMERE_MARSHWARD_TRACES_SUCCESS: {} support rays, {} clearance rays, positive marker control'.format(supports,clearance))
 
 

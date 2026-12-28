@@ -6,6 +6,12 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- [Southern return supports](Docs/MARSHWARD_REGRESSION.md#southern-return-floor-ownership):
+  the platforms share 200 cm of level ground with the same material.
+  The route checks 276 existing first hits and six new samples just
+  outside that overlap. All 143 selected host tests and live checks
+  passed. Leave the map unchanged; first-visit wayfinding is still open.
+
 - [Causeway turn framing](Docs/MARSHWARD_MARKER_FRAMING.md): neither
   marker version enters the straight south or southwest corner samples.
   Both put the arrival stone in frame looking west. Keep the carved kit.

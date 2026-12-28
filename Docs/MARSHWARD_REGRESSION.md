@@ -268,3 +268,63 @@ support / 1,104 clearance suite, all existing controls, and the 17-mesh,
 reported in the run. Both maps and protected files remained byte-for-byte
 unchanged. This proves sampled editor-world support, not a spawned
 pawn's footing or a hands-on walk.
+
+## Southern Return Floor Ownership
+
+**The southern turn is level, with no authored step or material change
+across the approach.** In the loaded map, both unrotated Engine cubes
+use `M_MarshwardGreyboxGround`, BlockAll and QueryAndPhysics. Their tops
+overlap for 200 cm along the approach, rather than meeting at a single
+edge. Dimensions below are measured world bounds in cm.
+
+| Platform | X | Y | Z |
+| --- | --- | --- | --- |
+| EastReturn | 2100 to 3300 | 400 to 6800 | -120 to 0 |
+| SouthReturn | 100 to 3300 | -600 to 600 | -120 to 0 |
+| ArrivalIsland | -1300 to 1300 | -1100 to 1100 | -120 to 0 |
+
+Settled editor viewport views at (2700,1500,260), pitch -10/yaw -90 and
+(2700,700,260), pitch -16/yaw -135, roll 0, showed a pale continuation
+to the left of the southbound approach. The outer edge against the lower
+basin was more distinct than the join across the lane. The grid and editor
+icons are not player cues. Keep the [marker study](MARSHWARD_MARKER_FRAMING.md)
+separate from first-visit recognition: ask where the walker turned after
+an uncoached lap, not whether they saw a particular sign.
+
+### What the route now checks
+
+Height alone could pass if an unrelated collider took over the floor.
+The last two legs now check the first hit against the saved platform
+footprints. The three lanes contribute 192 samples heading south
+and 84 heading west, counting the corner on each leg. These 276
+checks reuse the original support rays. The ramp toe keeps its ramp or
+platform rule and the final origin still requires ArrivalIsland.
+
+At X=2650, 2700 and 2750, either EastReturn or SouthReturn is valid at
+Y=400, 500 and 600. Six extra downward rays require **SouthReturn at
+Y=398** and **EastReturn at Y=602**, two centimeters outside the overlap.
+No actor is ignored. Every sampled top must stay within the original strict
+less-than-2 cm tolerance. The live readback at all seven rows (including
+402 and 598) gave Z=0 and normal Z=1 in each lane. EastReturn happened
+to win every sampled tie; that ordering is not a requirement. Similarly,
+either SouthReturn or ArrivalIsland is valid within their shared footprint.
+First hits do not establish the condition of a hidden second surface.
+
+### Verification
+
+The old host fixture reached the later marker control in 19 invalid cases:
+eight foreign floors at the right height, four misplaced named supports,
+six wrong owners just outside the shared strip and one missing edge hit.
+The new check rejects those cases and both signs of a 2 cm edge step.
+Both valid overlap preferences pass. All 143 selected host tests passed.
+
+On December 28 the settled editor reported
+`EMBERMERE_MARSHWARD_RETURN_OWNER_SUCCESS: 276 route owners, 6 exclusive-side supports, no ignored actors`.
+All 579 route supports, 1,104 clearance rays, positive marker and earlier
+controls passed, including reciprocal pawn responses on 13 roles. All 20
+nominal southern camera sweeps cleared with three supports and a positive
+blocker. The separate 17-mesh, 31-placement dressing check retained the
+full widths plus 75 cm. The editor finished clean on Causeway outside PIE.
+No layout, content or collision changes, fresh package process, native run,
+PIE or physical traversal. This checks sampled support, not continuous
+clearance, moving-camera behavior or player recognition.

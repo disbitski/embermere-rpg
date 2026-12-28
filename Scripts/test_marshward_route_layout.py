@@ -81,7 +81,7 @@ class RouteLayoutTests(unittest.TestCase):
                                 wrong_origin_hit=None, unwalkable_ramp=None,
                                 deck_gap=None, wrong_deck_owner=None,
                                 floor_response_fault=None, pawn_response='block',
-                                pawn_query=True):
+                                pawn_query=True, prefer_south=False, return_fault=None, return_height=0):
         ramp_labels = ('ArrivalRamp', 'ReturnRamp')
         platform_labels = ('ArrivalIsland', 'RuinIsland', 'EastReturn', 'SouthReturn')
         span_labels = tuple(f'Span{i:02d}' for i in range(1, 8))
@@ -125,6 +125,7 @@ class RouteLayoutTests(unittest.TestCase):
                 return clearance_trace(start, end) if clearance_trace else None
             x, y, top = start
             z = top - 300
+            actual_z = z
             join = None
             if abs(x) <= 50 and y in (900, 1500):
                 join = 0 if y == 900 else 1
@@ -148,9 +149,23 @@ class RouteLayoutTests(unittest.TestCase):
                 if (x, y) == deck_gap:
                     return None
                 label = 'BasinCatch' if (x, y) == wrong_deck_owner else span_labels[int((y - 1500) // 600)]
+            elif z == 0 and x >= 100:
+                # Saved footprints, independent of the validator's manifest arithmetic.
+                if x <= 1300 and not prefer_south:
+                    label = 'ArrivalIsland'
+                elif y > 600 or (y >= 400 and not prefer_south):
+                    label = 'EastReturn'
+                else:
+                    label = 'SouthReturn'
+                if return_fault and (x, y) == return_fault[:2]:
+                    label = return_fault[2]
+                    if label is None:
+                        return None
+                    actual_z = return_height
             else:
                 label = 'BasinCatch' if ramp is None or ramp == wrong_ramp else ramp_labels[ramp]
-            actual_z = z + height_error if ramp == 0 else z
+                if ramp == 0:
+                    actual_z += height_error
             return SimpleNamespace(
                 walkable=ramp is None or ramp != unwalkable_ramp,
                 to_dict=lambda: {
@@ -235,6 +250,36 @@ class RouteLayoutTests(unittest.TestCase):
         for join, platform in enumerate(('ArrivalIsland', 'Span01', 'RuinIsland', 'EastReturn')):
             with self.subTest(platform=platform), self.assertRaisesRegex(AssertionError, 'Ramp join owner.*' + platform):
                 self.validate_with_ramp_hits(wrong_join=join)
+
+    def test_coplanar_return_joins_allow_either_platform(self):
+        for prefer_south in (False, True):
+            with self.subTest(prefer_south=prefer_south), self.assertRaises(ReachedMarkerControl):
+                self.validate_with_ramp_hits(prefer_south=prefer_south)
+
+    def test_foreign_level_floor_cannot_certify_return_or_shared_ground(self):
+        for xy in ((2650, 3100), (2750, 400), (2700, 500), (2650, 600),
+                   (2700, 0), (1600, 50), (1300, -50), (100, 0)):
+            with self.subTest(xy=xy), self.assertRaisesRegex(AssertionError, 'Return support owner.*BasinCatch'):
+                self.validate_with_ramp_hits(return_fault=(*xy, 'BasinCatch'))
+
+    def test_return_platforms_are_not_interchangeable_outside_overlap(self):
+        for fault in ((2700, 300, 'EastReturn'), (2750, 700, 'SouthReturn'),
+                      (1400, 0, 'ArrivalIsland'), (1600, -50, 'EastReturn')):
+            with self.subTest(fault=fault), self.assertRaisesRegex(AssertionError, 'support owner'):
+                self.validate_with_ramp_hits(return_fault=fault)
+
+    def test_exclusive_sides_of_return_overlap_require_their_own_floor(self):
+        for x in (2650, 2700, 2750):
+            for y, wrong in ((398, 'EastReturn'), (602, 'SouthReturn')):
+                with self.subTest(x=x, y=y), self.assertRaisesRegex(AssertionError, 'Return support owner'):
+                    self.validate_with_ramp_hits(return_fault=(x, y, wrong))
+
+    def test_return_edge_gap_or_two_cm_step_fails(self):
+        with self.assertRaisesRegex(AssertionError, 'Missing return support'):
+            self.validate_with_ramp_hits(return_fault=(2650, 398, None))
+        for z in (-2, 2):
+            with self.subTest(z=z), self.assertRaisesRegex(AssertionError, 'Unexpected return height'):
+                self.validate_with_ramp_hits(return_fault=(2750, 602, 'EastReturn'), return_height=z)
 
     def test_correct_ramp_actor_cannot_bypass_height_tolerance(self):
         with self.assertRaisesRegex(AssertionError, 'Unexpected support'):
