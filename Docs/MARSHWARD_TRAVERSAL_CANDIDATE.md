@@ -111,10 +111,57 @@ host tests passed, including five for sample geometry. The diagnostic emits
 for each blocked sample, should a later scene produce one.
 
 Run the script through the editor's Python Output Log after Causeway is
-fully loaded. This is a set of fixed sweeps, not an active spring arm, a
-continuous orbit, or proof of how the turn reads. The separate existing
-route suite passed 579 support rays, 1,104 clearance rays and its controls.
-The map, gameplay camera, and route guards are unchanged.
+fully loaded. The original 20 sweeps test the boom at fixed headings.
+The additional check below follows the camera end between those headings.
+
+### Camera clearance through the turn
+
+The southern corner has room for the nominal camera sphere through both
+tested quarter turns at each fixed pitch. **Keep the current camera and
+map.** This answers a collision question, not whether a first-time walker
+will notice the turn or keep the path in sight.
+
+The diagnostic reuses the settled SouthReturn hit at (2700, 0, 0) and
+adds the configured capsule half-height for a fixed pivot at (2700, 0, 88).
+It follows two separate turns: south to west (-90 through -135 to -180,
+equivalent to +180) and east to north (0 through 45 to 90). It never joins
+the end of one turn to the start of the other.
+
+Each 90-degree turn uses 18 straight Camera-channel sphere sweeps. A chord
+cuts inside the path, so the diagnostic adds the maximum arc-to-chord
+distance to the probe radius. For horizontal radius
+`R = arm * cos(pitch)`, the gap at the middle of a 5-degree step is
+`R * (1 - cos(2.5 degrees))`. Round the gap **up** to 0.001 cm.
+
+| Pitch | Maximum gap (cm) | Test radius (cm) | Clear sweeps, south to west / east to north |
+| --- | ---: | ---: | ---: |
+| -10 | 0.421793 | 12.422 | 18 / 18 |
+| -25 | 0.388172 | 12.389 | 18 / 18 |
+
+The extra radius belongs only to the query. A hit warrants a closer look:
+the enlarged sweep can touch something the exact 12 cm probe would miss.
+The control uses a separate mathematical pivot that puts the middle of a
+45-degree arc through the existing arrival marker. Its first and last
+segments cleared and the first interior blocker was the marker. No actor
+was moved or filtered out.
+
+A host fault control puts a point 11.9 cm outside the -10 degree orbit
+at yaw -112.5. It misses every original corner ray and lies 12.322 cm
+from the closest chord. Only the padded sweep catches it. Other controls
+check the wrap at 180 degrees, a shifted pivot, a blocker on the final
+reverse segment, and missed, foreign or initially blocked control hits.
+
+On December 29 all 150 selected host tests passed, including 12 camera
+tests. The settled editor reported `EMBERMERE_MARSHWARD_CORNER_ORBIT_SUCCESS`
+for all 72 sweeps and the flanked marker control. The original 20 radial
+sweeps, three floor checks, direct marker control, 579 support rays,
+1,104 clearance rays, return floor ownership and 17-mesh/31-placement
+dressing checks passed. Causeway remained saved outside PIE.
+
+This bounds the nominal **camera tip** at a stationary corner. It does
+not sweep every point along the arm at intermediate headings, follow a
+moving pawn, vary pitch mid-turn or measure spring-arm retraction. A
+hands-on lap in both directions remains the acceptance check.
 
 ## Hands-On Acceptance
 

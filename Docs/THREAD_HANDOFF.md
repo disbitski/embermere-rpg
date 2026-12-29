@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-28
+Last updated: 2026-12-29
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,14 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+
+The [southern camera check](MARSHWARD_TRAVERSAL_CANDIDATE.md#camera-clearance-through-the-turn)
+now covers the nominal camera tip between headings at the fixed corner.
+Both turns cleared at both pitches: 72 padded sweeps plus the existing
+20 radial checks. The separate control found the arrival marker between
+clear flanks. All 150 selected host tests, the live route and dressing
+passed. No map or camera edits. Moving-pawn clearance and first-visit
+turn recognition still need a hands-on lap.
 
 The [southern return check](MARSHWARD_REGRESSION.md#southern-return-floor-ownership)
 now verifies which platform supports the last two legs. Either intended

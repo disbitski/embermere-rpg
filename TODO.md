@@ -6,6 +6,12 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- [Southern camera turns](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md#camera-clearance-through-the-turn):
+  all 72 camera-tip sweeps cleared between the fixed corner headings.
+  The arrival marker blocked the control between two clear flanks.
+  All 150 selected host tests and the live Causeway route passed.
+  Check moving-camera feel in both directions during hands-on review.
+
 - [Southern return supports](Docs/MARSHWARD_REGRESSION.md#southern-return-floor-ownership):
   the platforms share 200 cm of level ground with the same material.
   The route checks 276 existing first hits and six new samples just
