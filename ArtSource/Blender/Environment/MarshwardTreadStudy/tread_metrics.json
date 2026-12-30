@@ -1,0 +1,54 @@
+{
+  "dimensions_cm": [
+    3200.0,
+    7400.0,
+    120.0
+  ],
+  "floor_triangles": 20,
+  "top_cm": 0,
+  "area_m2": 1128.0,
+  "volume_m3": 1353.6,
+  "uv_channels": 1,
+  "mask_size": 1536,
+  "texel_cm": 1.3020833333333333,
+  "mask_sha256": "aadcd08316d152b6cc9af211fa5f0b2a9244742bac2cd249123d5e84d31b17f5",
+  "wear_weighted_m2": 35.093,
+  "local_wear_xy_cm": [
+    -1081.38,
+    -1067.58,
+    188.15,
+    185.03
+  ],
+  "cameras_ue_cm_pitch_yaw": {
+    "approach": [
+      [
+        2700,
+        1500,
+        260
+      ],
+      -10,
+      -90
+    ],
+    "diagonal": [
+      [
+        2700,
+        700,
+        260
+      ],
+      -16,
+      -135
+    ],
+    "detail": [
+      [
+        2960,
+        720,
+        600
+      ],
+      -44,
+      -127
+    ]
+  },
+  "horizontal_fov": 90,
+  "bend_cm": 420,
+  "scope": "Blender surface comparison only. No collision helpers, export or installation."
+}

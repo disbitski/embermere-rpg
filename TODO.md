@@ -6,6 +6,12 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- [Marshward worn turn](Docs/MARSHWARD_TREAD_STUDY.md): original Blender
+  surface study only. Matched plain and worn views suggest the bend can
+  read earlier without a new marker. Reopen, 150 selected host tests and
+  the live route passed. Nothing installed. Keep the first lap uncoached
+  and do not show the comparison to the walker until after that lap.
+
 - [Southern camera turns](Docs/MARSHWARD_TRAVERSAL_CANDIDATE.md#camera-clearance-through-the-turn):
   all 72 camera-tip sweeps cleared between the fixed corner headings.
   The arrival marker blocked the control between two clear flanks.

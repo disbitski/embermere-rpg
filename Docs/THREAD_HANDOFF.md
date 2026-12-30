@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-29
+Last updated: 2026-12-30
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,14 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+
+The [worn southern turn](MARSHWARD_TREAD_STUDY.md) compares a plain floor
+with five weathered stone courses on one flat Blender surface. The saved
+study reopened and matched the joined footprint, with 1,128 top hits,
+1,567 misses outside and 21 level join checks. The worn bend reads in
+both matched stills, but the ends may suggest a stop. Do not import or
+apply the study; the uncoached walk comes first. All 150 selected host
+tests and live Causeway route, dressing and camera checks passed.
 
 The [southern camera check](MARSHWARD_TRAVERSAL_CANDIDATE.md#camera-clearance-through-the-turn)
 now covers the nominal camera tip between headings at the fixed corner.
