@@ -43,6 +43,7 @@ OWNERS = (
     ),
 )
 BOARD_LABEL = "Embermere_FenwatchNoticeBoard_StillWatersService_01"
+BOARD_ART_LABEL = "Embermere_FenwatchNoticeBoard_Road_01"
 WELL_LABEL = "Embermere_FenwatchCommunalWell_RestService_01"
 MARA_LABEL = "Quest_Giver_Mara_Fenwatch"
 MARA_PRESENTATION_LABEL = "Embermere_FenwatchKeeper_Mara_Presentation_01"
@@ -160,6 +161,61 @@ def require_still_waters_connection(world):
     )
 
 
+def owners_in_range(center, interactables, radius):
+    return {
+        name for name, actor in interactables.items()
+        if math.dist(center, xyz(actor.get_actor_location())) <= radius
+    }
+
+
+def require_mara_board_connection(world, actors, interactables, global_radius):
+    # The direct diagonal crosses the shelter furniture. Follow the open
+    # west side, then turn toward the road without moving or hiding any prop.
+    stances = {name: stance for name, _, _, stance in OWNERS}
+    start, end = stances[MARA_LABEL], stances[BOARD_LABEL]
+    bend = (start[0], -380.0)
+    middle = tuple((a + b) / 2 for a, b in zip(bend, end))
+    supports = require_grounded_connection(world, "Mara-to-board shelter side", start, bend)
+    supports += require_grounded_connection(world, "Mara-to-board road side", bend, end)
+
+    panels = [a for a in actors if label(a) == BOARD_ART_LABEL]
+    if len(panels) != 1:
+        fail("expected one notice-board mesh, found {}".format(len(panels)))
+    service = interactables[BOARD_LABEL]
+    origin = service.get_actor_location()
+    component = service.get_component_by_class(unreal.EmbermereInteractableComponent)
+    height = float(component.get_editor_property("marker_height"))
+    if not component.get_editor_property("show_world_marker") or not math.isclose(height, 305.0, abs_tol=0.1):
+        fail("Still Waters service marker disabled or misplaced")
+
+    for name, point, expected in (
+        ("departure", start, {MARA_LABEL}), ("bend", bend, set()),
+        ("road midpoint", middle, {BOARD_LABEL}), ("stance", end, {BOARD_LABEL}),
+    ):
+        candidates = owners_in_range((*point, PLAYER_CENTER_Z), interactables, global_radius)
+        if candidates != expected:
+            fail("Mara-to-board {} F range: expected {}, found {}".format(
+                name, sorted(expected), sorted(candidates)
+            ))
+
+    # The solid notice board is a landmark, not the F owner. Do not ignore
+    # the art when testing the two different clear paths to the service.
+    for name, point in (("bend", bend), ("road midpoint", middle)):
+        eye = (*point, PLAYER_CENTER_Z + 90.0)
+        body = hit_actor(trace(world, eye, (origin.x, origin.y, eye[2])))
+        if body != panels[0]:
+            fail("Still Waters {} expected notice-board face, hit {}".format(name, label(body)))
+        cover = trace(world, eye, (origin.x, origin.y, origin.z + height))
+        if cover:
+            fail("Still Waters {} marker sightline hit {}".format(name, label(hit_actor(cover))))
+    require_interaction_sightline(world, "Still Waters road midpoint", middle, origin)
+
+    unreal.log(
+        "EMBERMERE_MARA_BOARD_CONNECTION_SUCCESS: {} terrain supports, twelve player-width rays, "
+        "two board hits, two marker sightlines, Mara-only / neutral / board-only F ranges".format(supports)
+    )
+
+
 def require_mara_arrival(world, actors, interactables, global_radius):
     starts = [actor for actor in actors if isinstance(actor, unreal.PlayerStart)]
     if len(starts) != 1 or label(starts[0]) != PLAYER_START_LABEL:
@@ -197,10 +253,7 @@ def require_mara_arrival(world, actors, interactables, global_radius):
     ):
         center = (*point, PLAYER_CENTER_Z)
         greeting_in_range = math.dist(center, greeting_origin) <= greeting_radius
-        f_candidates = {
-            owner for owner, actor in interactables.items()
-            if math.dist(center, xyz(actor.get_actor_location())) <= global_radius
-        }
+        f_candidates = owners_in_range(center, interactables, global_radius)
         if greeting_in_range != greeting_expected or f_candidates != ({MARA_LABEL} if f_expected else set()):
             fail("Mara arrival {} greeting/interaction range sequence drifted: greeting={}, F={}".format(
                 name, greeting_in_range, sorted(f_candidates)
@@ -234,11 +287,13 @@ def main():
         fail("well service radius drifted to {}".format(rest_radius))
 
     actors = unreal.get_editor_subsystem(unreal.EditorActorSubsystem).get_all_level_actors()
-    interactables = {
-        actor.get_actor_label(): actor
-        for actor in actors
-        if actor.get_component_by_class(unreal.EmbermereInteractableComponent)
-    }
+    interactables = {}
+    for actor in actors:
+        if actor.get_component_by_class(unreal.EmbermereInteractableComponent):
+            name = label(actor)
+            if name in interactables:
+                fail("duplicate F owner label: {}".format(name))
+            interactables[name] = actor
     if set(interactables) != {entry[0] for entry in OWNERS}:
         fail("F owner set drifted: {}".format(sorted(interactables)))
 
@@ -278,6 +333,7 @@ def main():
 
     require_still_waters_connection(world)
     require_mara_arrival(world, actors, interactables, global_radius)
+    require_mara_board_connection(world, actors, interactables, global_radius)
 
     unreal.log(
         "EMBERMERE_FENWATCH_INTERACTION_APPROACHES_SUCCESS: five exact F owners, "

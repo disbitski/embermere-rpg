@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-30
+Last updated: 2026-12-31
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -81,6 +81,13 @@ range before F. All 114 selected host tests and the focused live approach
 suite passed, including 12 new ground, six clearance and two greeting
 sightline probes. No map or gameplay change; first-visit recognition and
 actual greeting appearance remain hands-on checks.
+The [Mara to board check](FENWATCH_STILL_WATERS_ROUTE.md#from-mara-to-the-board)
+connects the arrival and well checks around the shelter. The straight
+diagonal clears upper rays but crosses furniture. All 156 selected host
+tests and 16 initialized suites passed, including 51 supports, 12 width
+rays, two board hits and two marker sightlines. No actor or gameplay
+change. Keep the first visit uncoached and check actual F selection.
+
 The [Still Waters route check](FENWATCH_STILL_WATERS_ROUTE.md) protects the
 direct sampled connection from the board stance to the west well stance.
 All 109 selected host tests and 39 live support/six clearance rays passed

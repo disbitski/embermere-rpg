@@ -6,6 +6,13 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- [Fenwatch board approach](Docs/FENWATCH_STILL_WATERS_ROUTE.md#from-mara-to-the-board):
+  the direct diagonal crosses village furniture. A two-leg check around
+  the shelter adds 51 ground samples and 12 clearance rays, distinguishes
+  the board mesh from its service and checks where F changes hands.
+  All 156 selected host tests and 16 initialized suites passed. Keep the
+  first visit uncoached; marker readability and actual F use remain open.
+
 - [Marshward worn turn](Docs/MARSHWARD_TREAD_STUDY.md): original Blender
   surface study only. Matched plain and worn views suggest the bend can
   read earlier without a new marker. Reopen, 150 selected host tests and

@@ -6,6 +6,57 @@ the well; accepting it does not supply a navigation route. Preserve the
 existing board and rest service contracts rather than extending their
 reach or altering the quest to compensate for a visual obstruction.
 
+## From Mara to the Board
+
+The [arrival check](FENWATCH_MARA_ARRIVAL.md) reaches Mara from the saved
+PlayerStart. A straight line from that start to the board stance is **not**
+the route contract. All six horizontal probes at Z=95 and 155 cleared on
+that diagonal, yet four of 42 downward probes hit the village table and one
+hit the stool. The table's collision bounds top out at Z=77.4. Even starting
+at Mara's stance, a straight approach clips her lamp on the +35 cm lane at
+both heights. Leave the furniture in place.
+
+The initialized approach validator checks one alternative around the
+shelter. From Mara, go along its west side, then turn toward the road.
+Standing centers are at Z=95 cm. Distances use all three axes and the
+controller's 350 cm interaction radius across the five saved owners.
+
+| Sample | X, Y (cm) | In F range | Distance to board service (cm) |
+| --- | --- | --- | ---: |
+| Mara stance | -2230, -1010 | Mara only | 1010.2 |
+| Bend | -2230, -380 | None | 687.3 |
+| Road midpoint | -1845, -415 | Board only | 338.0 |
+| Board stance | -1460, -450 | Board only | 234.8 |
+
+The two legs add 24 and 27 downward first hits on the zone ground within
+2 cm of Z=0, plus six clear width rays per leg. The center at the bend is
+sampled on both legs. At both the bend and midpoint, the Z=185 ray toward
+the board must first hit the saved road board mesh, while the line to the
+enabled marker anchor at Z=305 must be clear. The Still Waters service,
+not the artwork, owns F. At the midpoint the additional eye-to-service
+check targets Z=90. No actors are ignored. Duplicate interaction labels
+are rejected before they can collapse into a single candidate.
+
+Three settled editor views at Z=185, roll 0, FOV 90 showed why the turn
+matters. From spawn (-2400, -1200), pitch -5, yaw 41.5 toward the service,
+Mara and the shelter dominate the view. The shelter also blocked the direct
+marker ray there. At the bend (pitch 0, yaw 5) the crest and notices stand
+apart from the shelter. At (-1695, -637.5), pitch -5, yaw 70, they are
+framed between a tree and a post. The last pose is a separate viewing
+position, not a required waypoint.
+
+The previous checks missed injected furniture, a floor gap, a blocking
+post, a covered F line, missing or substituted board art, a screened
+marker and duplicate service labels. The expanded tests also reject a
+disabled or shifted marker and competing services at the bend or midpoint.
+All 156 selected host tests and 16 initialized suites passed, including
+`EMBERMERE_MARA_BOARD_CONNECTION_SUCCESS` and the existing arrival and
+board-to-well controls. This checks sampled geometry and interaction
+ranges, not a continuous capsule sweep, rendered marker text or quest
+acceptance. On a first visit, try finding the board without route hints.
+Record when you recognize it, whether F addresses the board and whether
+the camera clears the shelter. No map, quest or interaction logic changed.
+
 ## Connecting the Stances
 
 The December 21 review used the saved Fenwatch map, without starting PIE

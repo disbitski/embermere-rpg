@@ -46,7 +46,13 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
         self.properties = {"enable_context_greeting": True, "context_greeting_radius": 420.0,
                            "context_greeting_widget": self.widget}
         self.presentation.get_editor_property.side_effect = self.properties.__getitem__
-        self.actors = actors + [self.start, self.presentation]
+        self.board = next(a for a in actors if a.get_actor_label() == self.module.BOARD_LABEL)
+        self.marker = {"show_world_marker": True, "marker_height": 305.0}
+        self.board.get_component_by_class.return_value.get_editor_property.side_effect = self.marker.__getitem__
+        self.panel = Mock()
+        self.panel.get_actor_label.return_value = "Embermere_FenwatchNoticeBoard_Road_01"
+        self.panel.get_component_by_class.return_value = None
+        self.actors = actors + [self.start, self.presentation, self.panel]
         self.unreal.get_editor_subsystem.return_value.get_all_level_actors.return_value = self.actors
 
     @staticmethod
@@ -62,6 +68,10 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
             if start == (1200.0, 310.0, 125.0):
                 return self.hit("Embermere_BoundaryFence_GateSouth_01")
             if start[:2] == end[:2]:
+                if fault == "shelter_floor" and start[:2] == (-2265, -740):
+                    return self.hit("VillageTable")
+                if fault == "road_gap" and start[:2] == (-1845, -415):
+                    return None
                 if fault == "arrival_ground" and start[:2] == (-2400, -1200):
                     return None
                 if abs(start[0] + 1320) < 0.01 and abs(start[1] + 1025) < 0.01:
@@ -80,6 +90,19 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
                 return self.hit("NewObstacle", 155.0)
             if fault == "greeting_cover" and start == (-2315.0, -1105.0, 185.0) and end == (-2050, -850, 235):
                 return self.hit("GreetingCover", 200.0)
+            if fault == "shelter_post" and start == (-2195, -1010, 155) and end == (-2195, -380, 155):
+                return self.hit("ShelterPost", 155)
+            if fault == "road_cover" and start == (-1845, -415, 185) and end == (-1560, -260, 90):
+                return self.hit("RoadCover", 120)
+            if start in ((-2230, -380, 185), (-1845, -415, 185)):
+                if fault == "marker_cover" and end == (-1560, -260, 305):
+                    return self.hit("MarkerCover", 260)
+                if end == (-1560, -260, 185):
+                    if fault == "panel_miss":
+                        return None
+                    if fault == "wrong_panel":
+                        return self.hit("ForeignNotice", 185)
+                    return SimpleNamespace(to_dict=lambda: {"hit_actor": self.panel})
             return None
 
         with patch.object(self.module, "trace", side_effect=trace) as probe:
@@ -88,7 +111,7 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
 
     def test_existing_connection_has_39_supports_and_six_width_rays(self):
         probes = self.run_validation()
-        self.assertEqual(len(probes), 10 + 30 + 5 + 1 + 39 + 6 + 12 + 6 + 2)
+        self.assertEqual(len(probes), 10 + 30 + 5 + 1 + 39 + 6 + 12 + 6 + 2 + 51 + 12 + 4 + 1)
         self.unreal.log.assert_any_call(
             "EMBERMERE_STILL_WATERS_CONNECTION_SUCCESS: 39 terrain supports, six player-width rays"
         )
@@ -148,6 +171,63 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     self.run_validation()
                 self.assertIn("greeting", self.unreal.log_error.call_args.args[0])
+
+    def test_board_connection_preserves_the_two_legs_and_the_quest_handoff(self):
+        probes = self.run_validation()
+        self.unreal.log.assert_any_call(
+            "EMBERMERE_MARA_BOARD_CONNECTION_SUCCESS: 51 terrain supports, twelve player-width rays, "
+            "two board hits, two marker sightlines, Mara-only / neutral / board-only F ranges"
+        )
+        for start, end in (
+            ((-2230, -1010, 95), (-2230, -380, 95)),
+            ((-2230, -380, 155), (-1460, -450, 155)),
+            ((-1845, -415, 185), (-1560, -260, 90)),
+        ):
+            self.assertIn((start, end), [p.args[1:] for p in probes])
+
+    def test_board_connection_rejects_faults_away_from_saved_stances(self):
+        for fault, reason in (("shelter_floor", "VillageTable"), ("road_gap", "rather than zone ground"),
+                              ("shelter_post", "ShelterPost"), ("road_cover", "RoadCover")):
+            with self.subTest(fault=fault):
+                with self.assertRaises(SystemExit):
+                    self.run_validation(fault)
+                self.assertIn(reason, self.unreal.log_error.call_args.args[0])
+
+    def test_board_needs_its_own_physical_face_and_uncovered_marker_anchor(self):
+        for fault, reason in (("panel_miss", "None"), ("wrong_panel", "ForeignNotice"),
+                              ("marker_cover", "MarkerCover")):
+            with self.subTest(fault=fault):
+                with self.assertRaises(SystemExit):
+                    self.run_validation(fault)
+                self.assertIn(reason, self.unreal.log_error.call_args.args[0])
+
+    def test_duplicate_board_owner_does_not_collapse_to_a_single_f_candidate(self):
+        duplicate = Mock()
+        duplicate.get_actor_label.return_value = self.module.BOARD_LABEL
+        self.actors.append(duplicate)
+        with self.assertRaises(SystemExit):
+            self.run_validation()
+        self.assertIn("duplicate F owner", self.unreal.log_error.call_args.args[0])
+
+    def test_clear_rays_do_not_excuse_a_disabled_or_lowered_marker(self):
+        for enabled, height in ((False, 305.0), (True, 250.0)):
+            with self.subTest(enabled=enabled, height=height):
+                self.marker.update(show_world_marker=enabled, marker_height=height)
+                with self.assertRaises(SystemExit):
+                    self.run_validation()
+                self.assertIn("service marker", self.unreal.log_error.call_args.args[0])
+
+    def test_competing_service_cannot_claim_the_bend_or_road_midpoint(self):
+        owners = {a.get_actor_label(): a for a in self.actors if a.get_component_by_class(None)}
+        competitor = Mock()
+        owners["OtherService"] = competitor
+        with patch.object(self.module, "require_grounded_connection", return_value=24):
+            for x, y, name in ((-2230, -380, "bend"), (-1845, -415, "road midpoint")):
+                with self.subTest(name=name):
+                    competitor.get_actor_location.return_value = SimpleNamespace(x=x, y=y, z=95)
+                    with self.assertRaises(SystemExit):
+                        self.module.require_mara_board_connection(None, self.actors, owners, 350)
+                    self.assertIn(name + " F range", self.unreal.log_error.call_args.args[0])
 
 
 if __name__ == "__main__":
