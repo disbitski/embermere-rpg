@@ -57,6 +57,30 @@ acceptance. On a first visit, try finding the board without route hints.
 Record when you recognize it, whether F addresses the board and whether
 the camera clears the shelter. No map, quest or interaction logic changed.
 
+### Where the Marker Rays End
+
+`UEmbermereInteractableComponent::CreateWorldMarker` attaches its text to
+the owner's root. `MarkerHeight` is a **local** Z offset. Adding 305 cm to
+the service's world Z only works when its local up vector points straight
+up at unit length. The saved Still Waters service uses SceneRoot at
+(-1560, -260, 0), yaw -35, level and unit scale. Its actual transformed
+offset ends at **(-1560, -260, 305)**. No misplaced marker was found.
+
+The package checks cover placement, the marker switch and local height.
+Those values can all survive a vertical scale change. At half height, for
+example, the old check could see clear sky at Z=305 while the attachment
+would be at Z=152.5. The approach check now transforms (0, 0, MarkerHeight)
+through the service's world transform, requires the result within 0.1 cm
+of the intended point above the owner, and aims both rays at the measured
+point. The mesh hit, F origin and quest ownership remain separate.
+
+Against the previous check, simulated half-height, sideways displacement
+and inverted up all escaped detection. A small in-tolerance shift also
+showed that neither ray followed the actual anchor. Both regression tests
+now pass. All 158 selected host tests and all 16 initialized Fenwatch suites
+passed, including both marker rays. The editor checks the predicted text
+origin, not rendered glyphs, camera contrast or physical interaction.
+
 ## Connecting the Stances
 
 The December 21 review used the saved Fenwatch map, without starting PIE

@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2026-12-31
+Last updated: 2027-01-01
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,13 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+
+The [Still Waters marker check](FENWATCH_STILL_WATERS_ROUTE.md#where-the-marker-rays-end)
+now tests the service's transformed local offset at both road views. The
+saved anchor is correct at (-1560, -260, 305). Height alone missed a
+scaled root. All 158 selected host tests and 16 initialized Fenwatch
+suites passed. Causeway route, camera and dressing checks passed after
+return. No content change; actual text readability and F use remain open.
 
 The [worn southern turn](MARSHWARD_TREAD_STUDY.md) compares a plain floor
 with five weathered stone courses on one flat Blender surface. The saved

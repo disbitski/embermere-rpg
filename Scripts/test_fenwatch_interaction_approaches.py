@@ -49,6 +49,11 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
         self.board = next(a for a in actors if a.get_actor_label() == self.module.BOARD_LABEL)
         self.marker = {"show_world_marker": True, "marker_height": 305.0}
         self.board.get_component_by_class.return_value.get_editor_property.side_effect = self.marker.__getitem__
+        self.unreal.Vector.side_effect = lambda x, y, z: SimpleNamespace(x=x, y=y, z=z)
+        self.transform = self.board.get_actor_transform.return_value
+        self.transform.transform_location.side_effect = lambda local: SimpleNamespace(
+            x=-1560 + local.x, y=-260 + local.y, z=local.z
+        )
         self.panel = Mock()
         self.panel.get_actor_label.return_value = "Embermere_FenwatchNoticeBoard_Road_01"
         self.panel.get_component_by_class.return_value = None
@@ -216,6 +221,25 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
                 with self.assertRaises(SystemExit):
                     self.run_validation()
                 self.assertIn("service marker", self.unreal.log_error.call_args.args[0])
+
+    def test_marker_uses_the_service_root_not_an_unscaled_vertical_offset(self):
+        for delta_x, scale_z in ((0, 0.5), (12, 1), (0, -1)):
+            with self.subTest(delta_x=delta_x, scale_z=scale_z):
+                self.transform.transform_location.side_effect = lambda p: SimpleNamespace(
+                    x=-1560 + delta_x, y=-260, z=p.z * scale_z
+                )
+                with self.assertRaises(SystemExit):
+                    self.run_validation()
+                self.assertIn("marker anchor", self.unreal.log_error.call_args.args[0])
+
+    def test_both_marker_rays_end_at_the_actual_transformed_point_within_tolerance(self):
+        self.transform.transform_location.side_effect = lambda p: SimpleNamespace(
+            x=-1560.04, y=-260, z=p.z + 0.02
+        )
+        endpoints = [p.args[1:] for p in self.run_validation()]
+        for eye in ((-2230, -380, 185), (-1845, -415, 185)):
+            self.assertIn((eye, (-1560.04, -260, 305.02)), endpoints)
+            self.assertNotIn((eye, (-1560, -260, 305)), endpoints)
 
     def test_competing_service_cannot_claim_the_bend_or_road_midpoint(self):
         owners = {a.get_actor_label(): a for a in self.actors if a.get_component_by_class(None)}

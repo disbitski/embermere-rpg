@@ -187,6 +187,12 @@ def require_mara_board_connection(world, actors, interactables, global_radius):
     height = float(component.get_editor_property("marker_height"))
     if not component.get_editor_property("show_world_marker") or not math.isclose(height, 305.0, abs_tol=0.1):
         fail("Still Waters service marker disabled or misplaced")
+    # CreateWorldMarker attaches to the service root with a local Z offset.
+    # A clear ray to the nominal height can miss a scaled or tilted marker.
+    anchor = xyz(service.get_actor_transform().transform_location(unreal.Vector(0.0, 0.0, height)))
+    expected_anchor = (origin.x, origin.y, origin.z + 305.0)
+    if not math.dist(anchor, expected_anchor) <= 0.1:
+        fail("Still Waters marker anchor: expected {}, found {}".format(expected_anchor, anchor))
 
     for name, point, expected in (
         ("departure", start, {MARA_LABEL}), ("bend", bend, set()),
@@ -205,7 +211,7 @@ def require_mara_board_connection(world, actors, interactables, global_radius):
         body = hit_actor(trace(world, eye, (origin.x, origin.y, eye[2])))
         if body != panels[0]:
             fail("Still Waters {} expected notice-board face, hit {}".format(name, label(body)))
-        cover = trace(world, eye, (origin.x, origin.y, origin.z + height))
+        cover = trace(world, eye, anchor)
         if cover:
             fail("Still Waters {} marker sightline hit {}".format(name, label(hit_actor(cover))))
     require_interaction_sightline(world, "Still Waters road midpoint", middle, origin)

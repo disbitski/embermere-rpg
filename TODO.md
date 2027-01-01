@@ -6,6 +6,11 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- [Still Waters marker anchor](Docs/FENWATCH_STILL_WATERS_ROUTE.md#where-the-marker-rays-end):
+  both board sightlines now follow the service root's transformed offset.
+  The saved anchor is correct. All 158 selected host tests and 16 initialized
+  Fenwatch suites passed. Check actual text readability on a first visit.
+
 - [Fenwatch board approach](Docs/FENWATCH_STILL_WATERS_ROUTE.md#from-mara-to-the-board):
   the direct diagonal crosses village furniture. A two-leg check around
   the shelter adds 51 ground samples and 12 clearance rays, distinguishes
