@@ -32,6 +32,9 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
             actor.get_actor_label.return_value = name
             actor.get_actor_location.return_value = SimpleNamespace(x=home[0], y=home[1], z=home[2])
             actors.append(actor)
+        self.well = next(a for a in actors if a.get_actor_label() == self.module.WELL_LABEL)
+        self.service = self.well.get_component_by_class.return_value
+        self.service.get_editor_property.return_value = self.unreal.EditorAssetLibrary.load_asset.return_value
         self.start = PlayerStart()
         self.start.get_actor_label.return_value = "PlayerStart_Embermere_Village"
         self.start.get_actor_location.return_value = SimpleNamespace(x=-2400, y=-1200, z=95)
@@ -70,6 +73,11 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
 
     def run_validation(self, fault=None):
         def trace(_world, start, end):
+            if round(start[0], 2) == -1225.83 and round(start[1], 2) == -1559.70:
+                if fault == "well_ground" and start[2] == 250:
+                    return self.hit("StrayCrate")
+                if fault == "well_cover" and end == (-950, -1600, 90):
+                    return self.hit("LowRoof", 110)
             if start == (1200.0, 310.0, 125.0):
                 return self.hit("Embermere_BoundaryFence_GateSouth_01")
             if start[:2] == end[:2]:
@@ -116,10 +124,64 @@ class FenwatchInteractionApproachTests(unittest.TestCase):
 
     def test_existing_connection_has_39_supports_and_six_width_rays(self):
         probes = self.run_validation()
-        self.assertEqual(len(probes), 10 + 30 + 5 + 1 + 39 + 6 + 12 + 6 + 2 + 51 + 12 + 4 + 1)
+        self.assertEqual(len(probes), 10 + 30 + 5 + 1 + 39 + 6 + 12 + 6 + 2 + 51 + 12 + 4 + 1 + 6 + 8)
         self.unreal.log.assert_any_call(
             "EMBERMERE_STILL_WATERS_CONNECTION_SUCCESS: 39 terrain supports, six player-width rays"
         )
+
+    def test_well_arrival_needs_ground_and_diagonal_f_clearance_before_the_stance(self):
+        for fault, reason in (("well_ground", "StrayCrate"), ("well_cover", "LowRoof")):
+            with self.subTest(fault=fault):
+                with self.assertRaises(SystemExit):
+                    self.run_validation(fault)
+                self.assertIn(reason, self.unreal.log_error.call_args.args[0])
+
+    def test_well_arrival_spans_three_lanes_and_three_depths(self):
+        probes = self.run_validation()
+        eyes = {(round(p.args[1][0], 1), round(p.args[1][1], 1))
+                for p in probes if p.args[2] == (-950, -1600, 90)}
+        self.assertEqual(eyes, {
+            (-1225.8, -1559.7), (-1191.8, -1551.4), (-1157.8, -1543.1),
+            (-1219.9, -1584.0), (-1185.9, -1575.7), (-1151.9, -1567.4),
+            (-1214.0, -1608.3), (-1180.0, -1600.0), (-1146.0, -1591.7),
+        })
+
+    def test_f_range_alone_is_not_rest_range_and_height_counts(self):
+        owners = {self.module.WELL_LABEL: self.well}
+        with patch.object(self.module, "trace", return_value=None):
+            # Both clear samples are inside 350 cm. Even 290 cm in plan
+            # is outside 300 cm once the standing center is included.
+            for x in (-1270, -1240):
+                with self.subTest(x=x), self.assertRaises(SystemExit):
+                    self.module.require_well_target(None, (x, -1600), owners, 350, 300)
+            self.module.require_well_target(None, (-1180, -1600), owners, 350, 300)
+
+    def test_only_clear_equal_or_nearer_owners_compete_with_the_well(self):
+        other = Mock()
+        owners = {self.module.WELL_LABEL: self.well, "Other": other}
+        with patch.object(self.module, "trace", return_value=None) as probe:
+            for x in (-1380, -1410, -1420):
+                with self.subTest(x=x):
+                    other.get_actor_location.return_value = SimpleNamespace(x=x, y=-1600, z=0)
+                    if x == -1420:  # farther away but still inside F range
+                        self.module.require_well_target(None, (-1180, -1600), owners, 350, 300)
+                    else:
+                        with self.assertRaises(SystemExit):
+                            self.module.require_well_target(None, (-1180, -1600), owners, 350, 300)
+            other.get_actor_location.return_value = SimpleNamespace(x=-1380, y=-1600, z=0)
+            probe.side_effect = lambda w, a, b: self.hit("Screen") if b == (-1380, -1600, 90) else None
+            self.module.require_well_target(None, (-1180, -1600), owners, 350, 300)
+
+    def test_canonical_radius_does_not_cover_a_disconnected_well(self):
+        for service, data in ((None, None), (self.service, None), (self.service, Mock())):
+            with self.subTest(service=service, data=data):
+                self.well.get_component_by_class.side_effect = (
+                    lambda cls: service if cls == self.unreal.EmbermereRestServiceComponent else self.service
+                )
+                self.service.get_editor_property.return_value = data
+                with self.assertRaises(SystemExit):
+                    self.run_validation()
+                self.assertIn("well service data", self.unreal.log_error.call_args.args[0])
 
     def test_middle_ground_faults_reject_instead_of_passing_endpoints(self):
         for fault in ("missing", "wrong_owner", "height"):

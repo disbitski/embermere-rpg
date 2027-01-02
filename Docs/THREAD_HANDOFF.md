@@ -1,6 +1,6 @@
 # Embermere New-Thread Handoff
 
-Last updated: 2027-01-01
+Last updated: 2027-01-02
 
 Repository baseline: public `main`; inspect `git log -1` for the current pushed
 handoff commit rather than relying on a self-referential hash in this file.
@@ -17,6 +17,14 @@ would otherwise be trapped in the original long conversation.
 
 For expansion work, start with the provisional `Docs/FUTURE_LEVELS_PLAN.md`
 and keep new maps and art distinct from Fenwatch's accepted content.
+
+The [Still Waters well approach](FENWATCH_STILL_WATERS_ROUTE.md#when-f-reaches-the-well)
+distinguishes 350 cm controller reach from the 300 cm rest radius. The
+initialized check verifies the well's bound data and nine grounded,
+unobstructed samples with clear well priority in the final 50 cm.
+All 163 selected host tests and 16 live Fenwatch suites passed, as did
+Causeway route, dressing and camera controls. No service or content edits.
+First-visit F selection and feedback remain hands-on questions.
 
 The [Still Waters marker check](FENWATCH_STILL_WATERS_ROUTE.md#where-the-marker-rays-end)
 now tests the service's transformed local offset at both road views. The

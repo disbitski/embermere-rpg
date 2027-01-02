@@ -140,3 +140,49 @@ need to move the dummy or add a directional marker from the static ray.
 The separate [well shaft study](FENWATCH_WELL_SHAFT_STUDY.md) remains
 unadopted; the [well approach](FENWATCH_WELL_APPROACH.md) and original rest
 and quest acceptance checks still apply.
+
+## When F Reaches the Well
+
+Being able to address the well does not mean a rest can start. The
+controller chooses the closest clear interaction owner within **350 cm**.
+The [rest service](REST_SERVICE_CONTRACT.md) checks **300 cm** separately.
+Both use 3D distance from the character center, not floor-plan distance.
+The initialized approach check now verifies that the placed well's rest
+component actually references the reviewed communal-well data.
+
+On the saved board-to-well centerline, a read-only survey in 120 intervals
+found the following examples. The fractions run from the board stance
+to the west well stance, with standing Z=95 cm.
+
+| Fraction | Nearest clear F candidate | Distance (cm) | Within rest radius |
+| --- | --- | ---: | --- |
+| 60/120 | Armsmaster | 141.6 | No |
+| 75/120 | Quartermaster | 263.6 | No |
+| 95/120 | None | n/a | No |
+| 100/120 | Well | 349.7 | No |
+| 108/120 | Well | 298.0 | Yes |
+| 120/120 | Well | 248.8 | Yes |
+
+At 100/120 the controller can select the well, but the service can still
+ask the player to move closer. At 108/120 the distance check passes.
+These are samples, not exact transition points. Other owners and empty
+space along the walk are intentional possibilities, not test failures.
+
+The permanent check covers the last 50 cm, at 50, 25 and 0 cm back from
+the stance, on the same -35, 0 and +35 cm lanes. It reuses the three end
+supports and center stance check, adding six ground probes and eight
+diagonal sightlines from Z=185 to the service at Z=90. All nine centers
+were 218.0 to 294.5 cm from the well. Each requires zone ground, both
+distance checks and a clear well ray. A closer visible candidate wins F;
+a clear tie depends on iteration order. Reject either here, while allowing
+a covered closer owner or a clear farther one.
+
+The previous approach check missed a foreign support and a low obstruction
+at (-1225.83, -1559.70), plus a missing service component, empty data and
+substituted data in host fixtures. All five faults now fail validation.
+All 163 selected host tests and 16 initialized suites passed, including
+`EMBERMERE_WELL_ARRIVAL_SUCCESS` and the original 39/6 connection control.
+This is sampled editor geometry, not a continuous movement or rest test.
+No F press, resource change, quest progress or gameplay adjustment was
+required. On a normal visit note when the player first tries F, which
+owner answers and whether any move-closer feedback makes sense.

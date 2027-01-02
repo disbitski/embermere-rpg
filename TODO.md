@@ -6,6 +6,12 @@ For a fresh Codex task or context reset, read Start Here first, then [Docs/THREA
 
 ## Start Here
 
+- [Still Waters well arrival](Docs/FENWATCH_STILL_WATERS_ROUTE.md#when-f-reaches-the-well):
+  F can reach the service before rest is in range. All nine positions
+  sampled over the final 50 cm clear both checks with the well first.
+  All 163 selected host tests and 16 initialized suites passed. On a
+  first visit, note where F is tried and which service answers.
+
 - [Still Waters marker anchor](Docs/FENWATCH_STILL_WATERS_ROUTE.md#where-the-marker-rays-end):
   both board sightlines now follow the service root's transformed offset.
   The saved anchor is correct. All 158 selected host tests and 16 initialized

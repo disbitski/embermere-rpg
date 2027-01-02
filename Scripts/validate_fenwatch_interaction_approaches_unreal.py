@@ -122,6 +122,17 @@ def require_interaction_sightline(world, description, stance, owner_location):
         ))
 
 
+def require_route_support(world, description, offset, x, y):
+    hit = trace(world, (x, y, 250.0), (x, y, -40.0))
+    owner = label(hit_actor(hit))
+    sample = "{} offset {} at ({:.1f}, {:.1f})".format(description, offset, x, y)
+    if owner != "Zone_Ground_Embermere_Glen":
+        fail("{} hit {} rather than zone ground".format(sample, owner))
+    impact = hit.to_dict().get("impact_point")
+    if impact is None or abs(impact.z) >= 2.0:
+        fail("{} has invalid ground height {}".format(sample, impact))
+
+
 def require_grounded_connection(world, description, start, end):
     require_width_clear(world, description, start, end)
 
@@ -135,30 +146,54 @@ def require_grounded_connection(world, description, start, end):
             fraction = index / steps
             x = start[0] + dx * fraction + normal_x * offset
             y = start[1] + dy * fraction + normal_y * offset
-            hit = trace(world, (x, y, 250.0), (x, y, -40.0))
-            owner = label(hit_actor(hit))
-            if owner != "Zone_Ground_Embermere_Glen":
-                fail("{} offset {} at ({:.1f}, {:.1f}) hit {} rather than zone ground".format(
-                    description, offset, x, y, owner
-                ))
-            impact = hit.to_dict().get("impact_point")
-            if impact is None or abs(impact.z) >= 2.0:
-                fail("{} offset {} at ({:.1f}, {:.1f}) has invalid ground height {}".format(
-                    description, offset, x, y, impact
-                ))
+            require_route_support(world, description, offset, x, y)
             supports += 1
     return supports
 
 
-def require_still_waters_connection(world):
+def require_well_target(world, point, interactables, global_radius, rest_radius):
+    center = (*point, PLAYER_CENTER_Z)
+    well = interactables[WELL_LABEL].get_actor_location()
+    distance = math.dist(center, xyz(well))
+    if not distance <= min(global_radius, rest_radius):
+        fail("Still Waters arrival {} outside F or rest range: {:.1f} cm".format(point, distance))
+    require_interaction_sightline(world, "Still Waters arrival {}".format(point), point, well)
+
+    # The controller skips covered candidates. A clear tie depends on actor
+    # iteration order, so neither a nearer visible owner nor a tie is safe.
+    for name in owners_in_range(center, interactables, distance) - {WELL_LABEL}:
+        location = interactables[name].get_actor_location()
+        eye = (*point, PLAYER_CENTER_Z + 90.0)
+        if not trace(world, eye, (location.x, location.y, location.z + 90.0)):
+            fail("Still Waters arrival {} has competing F owner {}".format(point, name))
+
+
+def require_still_waters_connection(world, interactables, global_radius, rest_radius):
     stances = {name: stance for name, _, _, stance in OWNERS}
+    start, end = stances[BOARD_LABEL], stances[WELL_LABEL]
     supports = require_grounded_connection(
-        world, "Still Waters board-to-well connection", stances[BOARD_LABEL], stances[WELL_LABEL]
+        world, "Still Waters board-to-well connection", start, end
     )
 
     unreal.log(
         "EMBERMERE_STILL_WATERS_CONNECTION_SUCCESS: {} terrain supports, six player-width rays".format(supports)
     )
+
+    # Guard only the last half-meter. Other village services and neutral
+    # space are legitimate earlier on the walk.
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    length = math.hypot(dx, dy)
+    for back in (50.0, 25.0, 0.0):
+        for offset in (-PLAYER_HALF_WIDTH, 0.0, PLAYER_HALF_WIDTH):
+            x = end[0] - (dx * back + dy * offset) / length
+            y = end[1] + (dx * offset - dy * back) / length
+            # The connection already sampled the end row, and the five
+            # stance checks already established its center F sightline.
+            if back:
+                require_route_support(world, "Still Waters arrival", offset, x, y)
+            if back or offset:
+                require_well_target(world, (x, y), interactables, global_radius, rest_radius)
+    unreal.log("EMBERMERE_WELL_ARRIVAL_SUCCESS: nine grounded samples inside F and rest range with clear well priority")
 
 
 def owners_in_range(center, interactables, radius):
@@ -337,7 +372,10 @@ def main():
     if label(hit_actor(fence)) != "Embermere_BoundaryFence_GateSouth_01":
         fail("positive fence control missed: {}".format(label(hit_actor(fence))))
 
-    require_still_waters_connection(world)
+    service = interactables[WELL_LABEL].get_component_by_class(unreal.EmbermereRestServiceComponent)
+    if not service or service.get_editor_property("rest_data") != rest_data:
+        fail("well service data missing or disconnected from the reviewed radius")
+    require_still_waters_connection(world, interactables, global_radius, rest_radius)
     require_mara_arrival(world, actors, interactables, global_radius)
     require_mara_board_connection(world, actors, interactables, global_radius)
 
